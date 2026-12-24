@@ -1,0 +1,20 @@
+name: App fordítása
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/app.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  forditas:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fordítás iPhone-ra, aláírás nélkül
+        run: |
+          xcodebuild -version
+          set -o pipefail
+          xcodebuild -project app/Nyelvedzo.xcodeproj -target Nyelvedzo -configuration Release \
+            -sdk iphoneos CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error|warning:|BUILD" || { tail -40 build.log; exit 1; }
