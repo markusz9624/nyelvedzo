@@ -109,7 +109,7 @@ export function marks(typed, right) {
 }
 
 // --- Haladás ---
-export const freshProgress = () => ({ v: 1, cards: {}, pairs: {}, level: 'A', topics: Object.keys(TOPICS), direction: 'mixed', newPerDay: 10, newDay: 0, newCount: 0, days: {}, mistakes: {}, exam: {} });
+export const freshProgress = () => ({ v: 1, cards: {}, pairs: {}, level: 'A', topics: Object.keys(TOPICS), direction: 'mixed', newPerDay: 10, newDay: 0, newCount: 0, days: {}, mistakes: {}, exam: {}, histSeen: {}, histSure: {} });
 /** Mentésből vagy fájlból jövő adat: ami hiányzik vagy hibás, alapértéket kap. */
 export function readProgress(raw) {
   const p = freshProgress();
@@ -124,7 +124,7 @@ export function readProgress(raw) {
   if ([5, 10, 15, 20].includes(raw.newPerDay)) p.newPerDay = raw.newPerDay;
   if (Number.isFinite(raw.newDay)) p.newDay = raw.newDay;
   if (Number.isFinite(raw.newCount)) p.newCount = raw.newCount;
-  for (const f of ['days', 'mistakes', 'exam']) if (obj(raw[f])) for (const [k, n] of Object.entries(raw[f])) if (Number.isFinite(n)) p[f][k] = n;
+  for (const f of ['days', 'mistakes', 'exam', 'histSeen', 'histSure']) if (obj(raw[f])) for (const [k, n] of Object.entries(raw[f])) if (Number.isFinite(n)) p[f][k] = n;
   return p;
 }
 export const newLeft = (p, today) => (p.newDay === today ? Math.max(0, p.newPerDay - p.newCount) : p.newPerDay);
@@ -249,6 +249,8 @@ export class Session {
         if (!old) { this.learned++; if (p.newDay === today) p.newCount++; else { p.newDay = today; p.newCount = 1; } }
       }
     }
+    const c = countWords(this.planner.words, p);
+    p.histSeen[today] = c.sure + c.good + c.fresh; p.histSure[today] = c.sure;
     if (!v.ok) { if (ex.w && !this.weak.includes(ex.w)) this.weak.push(ex.w); this.queue.push({ ...ex }); }
   }
   /** Magyar válasznál a gép nem ismerhet minden szinonimát, ezért felülbírálható. */
@@ -268,6 +270,26 @@ export class Session {
   next() { if (!this.locked) return; this.verdict = null; this.typed = ''; this.helped = false; this.undo = null; this.pos++; }
   get suggested() { return (this.placement.A || 0) < 7 ? 'A' : (this.placement.K || 0) < 7 ? 'K' : 'F'; }
 }
+
+// --- Haladás számai ---
+/** sure: elsajátítva (minden lépcső megvan), good: alakul, fresh: friss, none: még nem láttad. */
+export function countWords(words, p) {
+  const c = { sure: 0, good: 0, fresh: 0, none: 0, all: words.length };
+  for (const w of words) { const s = p.cards[w.en]?.stage; c[!s ? 'none' : s >= MAX_STAGE ? 'sure' : s >= 3 ? 'good' : 'fresh']++; }
+  return c;
+}
+/** A következő kerek cél az elsajátított szavakhoz. */
+export function nextGoal(sure, all) {
+  const steps = [0, 10, 25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 2500, 3000].filter((x) => x < all).concat(all), i = steps.findIndex((x) => x > sure);
+  return i < 0 ? { from: 0, to: all, left: 0 } : { from: steps[i - 1], to: steps[i], left: steps[i] - sure };
+}
+/** Napi értékek a legutóbbi napokra, a kihagyott napokon az előző érték marad. */
+export function history(map, today, days) {
+  const keys = Object.keys(map).map(Number).filter((d) => d <= today).sort((a, b) => a - b), out = [];
+  for (let d = Math.max(today - days + 1, keys[0] ?? today); d <= today; d++) { const k = keys.filter((x) => x <= d).pop(); out.push({ day: d, n: k == null ? 0 : map[k] }); }
+  return out;
+}
+export const dateOf = (day) => new Date(day * 864e5);
 
 // --- Vizsgafeladatok ---
 export const wordCount = (s) => (s.trim().match(/\S+/g) || []).length;

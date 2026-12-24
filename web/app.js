@@ -47,14 +47,14 @@ const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent);
 function home() {
   session = null;
   if (reloadWaiting) return location.reload();
-  const today = C.dayOf(), due = planner.due(p, today).length;
+  const today = C.dayOf(), due = planner.due(p, today).length, total = C.countWords(lib.words, p);
   const soon = (cls, title, info, note) => h('div', { class: `branch ${cls}` }, h('span', {}, note), h('span', {}, h('b', {}, title), info));
   show(false, h('div', { class: 'stack' },
     h('h1', {}, 'Mit gyakorolsz ma?'),
     !standalone() && isApple && h('div', { class: 'panel' }, h('h2', {}, 'Tedd ki a kezdőképernyőre'),
       h('p', { class: 'small' }, 'Safariban: Megosztás gomb, majd „Főképernyőhöz adás”. Ezt még a tanulás előtt tedd meg, mert az ikonról nyitott app külön menti a haladást.')),
     !saveOk && h('div', { class: 'panel' }, h('h2', {}, 'A haladás nem mentődik'), h('p', { class: 'small' }, 'A böngésző nem engedi a tárolást. Privát ablakban ez mindig így van.')),
-    btn([h('span', {}, due ? `${due} szó vár ismétlésre` : `${C.LEVELS[p.level]} szint`), h('span', {}, h('b', {}, 'Lexika'), 'Szóhasználat és helyesírás')], 'branch lexika', lexika),
+    btn([h('span', {}, due ? `${due} szó vár ismétlésre` : `${C.LEVELS[p.level]} szint`), h('span', {}, h('b', {}, 'Lexika'), 'Szóhasználat és helyesírás', h('span', { class: 'onblue' }, wordBar(total, 'dark'), h('span', { class: 'row small' }, h('span', {}, `${hu(total.sure)} / ${hu(total.all)} szó elsajátítva`), h('span', {}, `${hu(total.good + total.fresh)} tanulás alatt`))))], 'branch lexika', lexika),
     lib.exam && btn([h('span', {}, 'Alapfok, B1'), h('span', {}, h('b', {}, 'Vizsga'), 'Olvasás, hallás, lyukas szöveg, írás')], 'branch vizsga', exam),
     soon('nyelvtan', 'Nyelvtan', 'Szabályok és mondatépítés', 'Készül, ez a következő rész'),
     soon('kommunikacio', 'Kommunikáció', 'Párbeszéd, hallás, kiejtés', 'Készül, a nyelvtan után jön'),
@@ -158,6 +158,7 @@ function summary() {
     btn('Ezt a szintet választom', 'big blue', () => { p.level = s.suggested; save(); session = null; backTo(); }), close));
   show(false, h('div', { class: 'stack' }, h('h1', {}, 'Kész vagy!'), h('p', { class: 'sentence' }, `Elsőre jó: ${s.firstTry} / ${s.asked}`),
     s.learned > 0 && h('p', {}, `Új szó ebben a körben: ${s.learned}`),
+    h('div', { class: 'panel' }, h('p', {}, h('b', {}, hu(C.countWords(lib.words, p).sure)), ` / ${hu(lib.words.length)} szó elsajátítva`), wordBar(C.countWords(lib.words, p)), legend(C.countWords(lib.words, p))),
     s.weak.length > 0 && h('div', { class: 'panel' }, h('h2', {}, 'Ezeket holnap újra hozom'), s.weak.map((w) => h('p', {}, en('b', '', w.en), h('br'), C.huText(w)))), close));
 }
 
@@ -296,18 +297,68 @@ function writing(t) {
   draw(true);
 }
 
+// --- Haladás, grafikusan ---
+const hu = (n) => n.toLocaleString('hu-HU');
+const shortDay = (d) => C.dateOf(d).toLocaleDateString('hu-HU', { month: 'numeric', day: 'numeric', timeZone: 'UTC' });
+const longDay = (d) => C.dateOf(d).toLocaleDateString('hu-HU', { month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC' });
+const STATES = [['sure', 'Elsajátítva'], ['good', 'Alakul'], ['fresh', 'Friss'], ['none', 'Még új']];
+/** Egy sáv az összes szóról, részekre osztva. */
+function wordBar(c, cls = '') {
+  return h('div', { class: `mix ${cls}`, role: 'img', 'aria-label': STATES.map(([k, t]) => `${t}: ${c[k]}`).join(', ') },
+    STATES.map(([k]) => c[k] > 0 && h('i', { class: k, style: `flex-grow:${c[k]}` })));
+}
+const legend = (c) => h('div', { class: 'legend' }, STATES.map(([k, t]) => h('span', {}, h('i', { class: k }), t, h('b', {}, hu(c[k])))));
+/** Oszlopdiagram: koppintásra a kiválasztott nap értéke jelenik meg fölötte. */
+function columns(items, unit, label) {
+  const max = Math.max(1, ...items.map((x) => x.n)), out = h('p', { class: 'read-out', role: 'status' });
+  let start = items.findIndex((x) => x.on);
+  if (start < 0) start = items.length - 1;
+  const bars = items.map((x, i) => h('button', { type: 'button', class: 'col', 'aria-label': `${longDay(x.day)}: ${x.n} ${unit}`, onclick: () => pick(i) }, h('span', { class: 'track' }, h('i', { style: `height:${x.n ? Math.max(4, 100 * x.n / max) : 0}%` })), h('em', {}, i % Math.ceil(items.length / 7) === (items.length - 1) % Math.ceil(items.length / 7) || items.length <= 7 ? shortDay(x.day) : '')));
+  const pick = (i) => { bars.forEach((b, j) => b.classList.toggle('on', i === j)); out.replaceChildren(h('b', {}, `${hu(items[i].n)} ${unit}`), ` ${longDay(items[i].day)}`); };
+  pick(start);
+  return [out, h('div', { class: 'cols', role: 'group', 'aria-label': label }, bars)];
+}
+/** Két vonal egy tengelyen: megkezdett és elsajátított szavak. */
+function lines(seen, sure) {
+  const NS = 'http://www.w3.org/2000/svg', w = 320, ht = 150, L = 4, R = 44, T = 12, B = 22, top = Math.max(5, ...seen.map((x) => x.n));
+  const el = (t, a, ...kids) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); e.append(...kids); return e; };
+  const x = (i) => L + (w - L - R) * (seen.length < 2 ? 1 : i / (seen.length - 1)), y = (n) => T + (ht - T - B) * (1 - n / top), path = (d) => d.map((q, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(q.n).toFixed(1)}`).join('');
+  const last = seen.length - 1, ys = [y(seen[last].n), y(sure[last].n)];
+  if (ys[1] - ys[0] < 16) { const m = (ys[0] + ys[1]) / 2; ys[0] = Math.max(T, m - 8); ys[1] = ys[0] + 16; }
+  const svg = el('svg', { viewBox: `0 0 ${w} ${ht}`, class: 'lines', role: 'img', 'aria-label': `Megkezdett szavak: ${seen[0].n}-ról ${seen[last].n}-ra. Elsajátított szavak: ${sure[0].n}-ról ${sure[last].n}-ra.` },
+    el('line', { x1: L, x2: w - R, y1: y(0), y2: y(0), class: 'axis' }),
+    el('path', { d: `${path(sure)}L${x(last)} ${y(0)}L${x(0)} ${y(0)}Z`, class: 'wash' }), el('path', { d: path(seen), class: 'l-seen' }), el('path', { d: path(sure), class: 'l-sure' }),
+    el('circle', { cx: x(last), cy: y(seen[last].n), r: 5, class: 'd-seen' }), el('circle', { cx: x(last), cy: y(sure[last].n), r: 5, class: 'd-sure' }),
+    el('text', { x: x(last) + 10, y: ys[0] + 5 }, hu(seen[last].n)), el('text', { x: x(last) + 10, y: ys[1] + 5 }, hu(sure[last].n)),
+    el('text', { x: L, y: ht - 4, class: 'tick-t' }, shortDay(seen[0].day)), el('text', { x: x(last), y: ht - 4, class: 'tick-t', 'text-anchor': 'middle' }, 'ma'));
+  const cross = el('line', { y1: T, y2: y(0), class: 'cross', visibility: 'hidden' }), out = h('p', { class: 'read-out' });
+  svg.append(cross);
+  const pick = (i, mark) => { out.replaceChildren(h('b', {}, `${hu(sure[i].n)} elsajátítva, ${hu(seen[i].n)} megkezdve`), ` ${longDay(seen[i].day)}`); if (mark) { cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible'); } };
+  const move = (e) => { const b = svg.getBoundingClientRect(), v = (e.clientX - b.left) * w / b.width; pick(Math.min(last, Math.max(0, Math.round((v - L) / (w - L - R) * last))), true); };
+  svg.addEventListener('pointerdown', move); svg.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) move(e); });
+  pick(last);
+  return [out, h('div', { class: 'legend' }, h('span', {}, h('i', { class: 'sure' }), 'Elsajátítva'), h('span', {}, h('i', { class: 'good' }), 'Megkezdve')), svg,
+    h('details', {}, h('summary', {}, 'Táblázatban'), h('table', {}, h('tr', {}, h('th', {}, 'Nap'), h('th', {}, 'Megkezdve'), h('th', {}, 'Elsajátítva')), seen.map((q, i) => h('tr', {}, h('td', {}, shortDay(q.day)), h('td', {}, hu(q.n)), h('td', {}, hu(sure[i].n))))))];
+}
 function stats() {
-  const cards = Object.values(p.cards), today = C.dayOf(), week = Array.from({ length: 7 }, (_, k) => p.days[today - k] || 0);
-  const row = (t, n) => h('div', { class: 'row' }, h('span', { class: 'small' }, t), h('b', {}, String(n)));
-  const n = (a, b) => cards.filter((c) => c.stage >= a && c.stage <= b).length;
+  const today = C.dayOf(), all = C.countWords(lib.words, p), mine = lib.words.filter((w) => w.level === p.level), level = C.countWords(mine, p);
+  const started = all.sure + all.good + all.fresh, goal = C.nextGoal(all.sure, all.all), days = Math.ceil(level.none / p.newPerDay);
+  const answers = Array.from({ length: 14 }, (_, k) => ({ day: today - 13 + k, n: p.days[today - 13 + k] || 0 })), active = answers.slice(7).filter((x) => x.n).length;
+  const ahead = Array.from({ length: 7 }, (_, k) => ({ day: today + k, n: 0, on: k === 0 }));
+  for (const w of lib.words) { const c = p.cards[w.en]; if (c && c.due < today + 7) ahead[Math.max(0, c.due - today)].n++; }
+  const miss = Object.entries(C.MISTAKES).map(([k, t]) => [t, p.mistakes[k] || 0]), worst = Math.max(1, ...miss.map((x) => x[1]));
+  const seen = C.history(p.histSeen, today, 60), sure = C.history(p.histSure, today, 60);
   show(false, h('div', { class: 'stack' }, ...header('Haladásom', home),
-    h('div', { class: 'panel' }, h('h2', {}, 'Szavak'), Object.entries(C.LEVELS).map(([l, t]) => {
-      const all = lib.words.filter((w) => w.level === l), seen = all.filter((w) => p.cards[w.en]).length;
-      return h('div', { class: 'stack', style: 'gap:6px' }, row(t, `${seen} / ${all.length}`), h('div', { class: 'bar', style: 'flex:none' }, h('i', { style: `width:${100 * seen / Math.max(1, all.length)}%` })));
-    })),
-    h('div', { class: 'panel' }, h('h2', {}, 'Milyen erősek?'), row('Friss, még segítség kell', n(1, 2)), row('Alakul, segítség nélkül is megy', n(3, 4)), row('Biztos', n(5, 5))),
-    h('div', { class: 'panel' }, h('h2', {}, 'Miért hibázol?'), Object.entries(C.MISTAKES).map(([k, t]) => row(t, p.mistakes[k] || 0))),
-    h('div', { class: 'panel' }, h('h2', {}, 'Az elmúlt 7 nap'), row('Ennyi napon gyakoroltál', week.filter(Boolean).length), row('Válaszok', week.reduce((a, b) => a + b, 0)))));
+    h('div', { class: 'panel' }, h('p', { class: 'hero' }, h('b', {}, hu(all.sure)), ` / ${hu(all.all)} szó elsajátítva`), wordBar(all), legend(all),
+      h('p', { class: 'small' }, 'Akkor elsajátított egy szó, ha napokon át, segítség nélkül is jól ment. Új szónál ez legalább kb. 11 nap.')),
+    goal.left > 0 && h('div', { class: 'panel' }, h('div', { class: 'row' }, h('h2', {}, `Következő cél: ${hu(goal.to)} szó`), h('b', {}, `még ${hu(goal.left)}`)),
+      h('div', { class: 'bar tall', role: 'progressbar', 'aria-label': 'Következő cél', 'aria-valuemin': goal.from, 'aria-valuemax': goal.to, 'aria-valuenow': all.sure }, h('i', { style: `width:${100 * (all.sure - goal.from) / (goal.to - goal.from)}%` }))),
+    h('div', { class: 'panel' }, h('h2', {}, 'Hogyan nő a szókincsed?'), seen.length > 1 ? lines(seen, sure) : h('p', { class: 'small' }, 'A görbe a második gyakorlónapodtól rajzolódik ki.')),
+    h('div', { class: 'panel' }, h('h2', {}, 'Szintenként'), Object.entries(C.LEVELS).map(([l, t]) => { const c = C.countWords(lib.words.filter((w) => w.level === l), p); return h('div', { class: 'lev' }, h('div', { class: 'row' }, h('span', {}, t), h('b', {}, `${hu(c.sure)} / ${hu(c.all)}`)), wordBar(c)); }),
+      level.none > 0 && h('p', { class: 'small' }, `Napi ${p.newPerDay} új szóval kb. ${hu(days)} nap, amíg ${p.level === 'A' ? 'az' : 'a'} ${C.LEVELS[p.level]} szint minden szavával találkozol.`)),
+    answers.some((x) => x.n) && h('div', { class: 'panel' }, h('h2', {}, 'Válaszok az elmúlt 14 napban'), columns(answers, 'válasz', 'Válaszok naponta'), h('p', { class: 'small' }, `Az elmúlt 7 napból ${active} napon gyakoroltál.`)),
+    started > 0 && h('div', { class: 'panel' }, h('h2', {}, 'Ismétlések a következő 7 napban'), columns(ahead, 'szó', 'Esedékes ismétlések naponta')),
+    miss.some((x) => x[1]) && h('div', { class: 'panel' }, h('h2', {}, 'Miért hibázol?'), miss.map(([t, n]) => h('div', { class: 'lev' }, h('div', { class: 'row' }, h('span', { class: 'small' }, t), h('b', {}, hu(n))), h('div', { class: 'bar tall' }, h('i', { style: `width:${100 * n / worst}%` })))))));
 }
 
 function settings(note, keep) {
