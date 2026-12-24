@@ -1,0 +1,305 @@
+# angol|magyar jelentések ; jellel|szófaj (n főnév, v ige, a melléknév, o egyéb)|téma (g játék, m zene, d mindennapok, p emberek, w munka, t utazás)|angol példamondat, benne a szóval|magyar mondat
+# Az új szavak ebben a sorrendben kerülnek elő.
+people|emberek|n|p|There are many people here.|Sok ember van itt.
+help|segít|v|g|Can you help me?|Tudsz segíteni?
+make|készít; csinál|v|w|I'll make some coffee.|Csinálok kávét.
+right|helyes; igaza van|a|d|You were right.|Igazad volt.
+go|megy|v|t|Let's go home.|Menjünk haza.
+see|lát|v|d|I can't see anything.|Nem látok semmit.
+look for|keres|v|d|I have to look for my keys.|Meg kell keresnem a kulcsaimat.
+take|elvesz; elvisz|v|d|Take an umbrella with you.|Vigyél magaddal esernyőt.
+good|jó|a|d|That's a good idea.|Ez jó ötlet.
+think|gondol; gondolkodik|v|d|I think you are right.|Azt hiszem, igazad van.
+house|ház|n|d|They live in a big house.|Egy nagy házban laknak.
+like|szeret; kedvel|v|d|I like your shoes.|Tetszik a cipőd.
+long|hosszú|a|d|It was a long day.|Hosszú nap volt.
+back|hát|n|p|My back hurts.|Fáj a hátam.
+under|alatt|o|t|The cat is under the car.|A macska az autó alatt van.
+year|év|n|d|I started learning this year.|Idén kezdtem tanulni.
+never|soha; sohasem|o|d|I never drink coffee.|Soha nem iszom kávét.
+come|jön|v|t|Come with me.|Gyere velem.
+use|használ|v|d|Can I use your phone?|Használhatom a telefonod?
+say|mond|v|p|What did you say?|Mit mondtál?
+here|itt|o|t|I like it here.|Tetszik itt.
+between|között|o|t|It's between the bank and the shop.|A bank és a bolt között van.
+only|csak|o|d|I only have five minutes.|Csak öt percem van.
+love|szeret; imád|v|p|I love my family.|Szeretem a családomat.
+high|magas|a|d|The wall is very high.|Nagyon magas a fal.
+want|akar|v|d|What do you want?|Mit akarsz?
+there|ott|o|t|Who is there?|Ki van ott?
+do|csinál; tesz|v|w|What can I do?|Mit tehetek?
+always|mindig|o|d|You are always late.|Mindig elkésel.
+need|szüksége van; kell neki|v|d|I need a new computer.|Új számítógépre van szükségem.
+same|ugyanaz; azonos|a|d|We have the same phone.|Ugyanolyan telefonunk van.
+old|régi; öreg|a|d|This is an old photo.|Ez egy régi fénykép.
+world|világ|n|g|It is a big world.|Nagy ez a világ.
+now|most|o|d|I have to go now.|Most mennem kell.
+find|talál; megtalál|v|d|I can't find my phone.|Nem találom a telefonom.
+new|új|a|d|I have a new job.|Új munkám van.
+time|idő|n|w|I don't have time.|Nincs időm.
+man|férfi|n|p|Who is that man?|Ki az a férfi?
+know|tud; ismer|v|d|I don't know his name.|Nem tudom a nevét.
+work|dolgozik|v|w|I work from Monday to Friday.|Hétfőtől péntekig dolgozom.
+again|újra; megint|o|d|Can you say it again?|El tudod mondani újra?
+today|ma|o|d|I'm not working today.|Ma nem dolgozom.
+water|víz|n|d|Can I have some water?|Kaphatok egy kis vizet?
+small|kicsi; kis|a|d|This jacket is too small.|Ez a kabát túl kicsi.
+full|tele; teli|a|d|The box is full.|Tele van a doboz.
+give|ad|v|d|Give me five minutes.|Adj öt percet.
+stop|megáll; abbahagy|v|d|Please stop shouting.|Kérlek, hagyd abba a kiabálást.
+country|ország; vidék|n|t|Which country are you from?|Melyik országból jöttél?
+try|próbál; megpróbál|v|d|Try it again.|Próbáld meg újra.
+company|cég; vállalat|n|w|It is a small company.|Ez egy kis cég.
+power|erő; hatalom|n|g|He has a lot of power.|Nagy hatalma van.
+money|pénz|n|d|I don't have any money.|Nincs pénzem.
+call|hív; felhív|v|p|Call me later.|Hívj fel később.
+tell|elmond; mesél|v|p|Tell me the truth.|Mondd el az igazat.
+place|hely|n|t|This is a nice place.|Ez egy szép hely.
+bad|rossz|a|d|I had a bad day.|Rossz napom volt.
+big|nagy|a|d|That's a big problem.|Ez nagy probléma.
+family|család|n|p|My family lives here.|Itt él a családom.
+free|szabad; ingyenes|a|w|Are you free on Friday?|Szabad vagy pénteken?
+open|kinyit|v|d|Open the box carefully.|Óvatosan nyisd ki a dobozt.
+read|olvas|v|d|I read before bed.|Lefekvés előtt olvasok.
+start|kezd; elkezd|v|g|Press the button to start.|Nyomd meg a gombot a kezdéshez.
+name|név|n|p|My name is on the list.|Rajta van a nevem a listán.
+number|szám|n|w|What's your phone number?|Mi a telefonszámod?
+change|változtat; megváltozik|v|d|Things change fast.|Gyorsan változnak a dolgok.
+night|éjszaka|n|d|I worked all night.|Egész éjjel dolgoztam.
+different|különböző; más|a|d|I want something different.|Valami mást szeretnék.
+already|már|o|d|I have already eaten.|Már ettem.
+city|város; nagyváros|n|t|It's a beautiful city.|Gyönyörű város.
+head|fej|n|p|My head hurts.|Fáj a fejem.
+week|hét|n|d|See you next week.|Jövő héten találkozunk.
+team|csapat|n|g|Our team is very good.|A csapatunk nagyon jó.
+feel|érez|v|m|I feel good today.|Ma jól érzem magam.
+run|fut|v|g|Run to the left!|Fuss balra!
+live|él; lakik|v|d|I live in Budapest.|Budapesten lakom.
+play|játszik|v|g|We play every evening.|Minden este játszunk.
+far|messze; távol|o|t|It's not far from here.|Nincs messze innen.
+put|tesz; rak|v|d|Put it on the table.|Tedd az asztalra.
+left|bal; balra|o|t|Turn left at the corner.|A saroknál fordulj balra.
+job|munka; állás|n|w|I like my job.|Szeretem a munkámat.
+short|rövid; alacsony|a|d|I need a short break.|Rövid szünetre van szükségem.
+early|korán; korai|o|d|I got up early today.|Ma korán keltem.
+win|nyer; győz|v|g|I want to win this game.|Meg akarom nyerni ezt a játékot.
+idea|ötlet|n|w|I have an idea.|Van egy ötletem.
+pay|fizet; kifizet|v|d|Can I pay by card?|Fizethetek kártyával?
+often|gyakran|o|d|I often work at home.|Gyakran dolgozom otthon.
+car|autó|n|t|My car is outside.|Kint van az autóm.
+remember|emlékszik|v|d|I don't remember his face.|Nem emlékszem az arcára.
+morning|reggel|n|d|I get up early in the morning.|Korán kelek reggel.
+close|bezár; becsuk|v|d|They close at six.|Hatkor zárnak.
+book|könyv|n|d|This book is boring.|Ez a könyv unalmas.
+together|együtt|o|m|Let's sing together.|Énekeljünk együtt.
+important|fontos|a|d|This is very important.|Ez nagyon fontos.
+level|szint; pálya|n|g|This level is really hard.|Ez a pálya nagyon nehéz.
+room|szoba|n|d|My room is small.|Kicsi a szobám.
+hand|kéz|n|p|Give me your hand.|Add a kezed.
+watch|néz|v|d|I watch films in English.|Angolul nézek filmeket.
+happy|boldog|a|p|I'm happy to see you.|Örülök, hogy látlak.
+heart|szív|n|m|You broke my heart.|Összetörted a szívemet.
+maybe|talán|o|d|Maybe he is at home.|Talán otthon van.
+late|késő; későn|o|d|It's too late now.|Most már túl késő.
+light|fény; lámpa|n|m|Turn off the light, please.|Kapcsold le a lámpát, kérlek.
+leave|elmegy; elindul; otthagy|v|t|We have to leave at six.|Hatkor el kell indulnunk.
+problem|probléma|n|w|We have a problem.|Van egy problémánk.
+young|fiatal|a|p|She is too young to drive.|Túl fiatal a vezetéshez.
+woman|nő|n|p|That woman is my boss.|Az a nő a főnököm.
+soon|hamarosan|o|d|I'll be there soon.|Hamarosan ott leszek.
+buy|vesz; vásárol|v|d|I want to buy a new phone.|Új telefont akarok venni.
+office|iroda|n|w|She is not in the office.|Nincs az irodában.
+wait|vár|v|g|Wait for me here.|Várj meg itt.
+wrong|rossz; helytelen|a|d|Something is wrong.|Valami nem stimmel.
+age|kor; életkor|n|p|We are the same age.|Egyidősek vagyunk.
+nice|kedves; szép|a|p|He was very nice to me.|Nagyon kedves volt velem.
+friend|barát|n|p|She is my best friend.|Ő a legjobb barátom.
+understand|ért; megért|v|d|I don't understand this.|Ezt nem értem.
+health|egészség; életerő|n|g|My health is very low.|Nagyon kevés az életerőm.
+face|arc|n|p|Wash your face.|Mosd meg az arcod.
+question|kérdés|n|d|Can I ask a question?|Feltehetek egy kérdést?
+ask|kérdez; megkérdez; kér|v|p|Ask your teacher.|Kérdezd meg a tanárodat.
+talk|beszél; beszélget|v|p|We need to talk.|Beszélnünk kell.
+near|közel; közelében|o|t|Is it near here?|Közel van ide?
+learn|tanul; megtanul|v|d|I want to learn English.|Meg akarok tanulni angolul.
+turn off|kikapcsol|v|d|Turn off your phone.|Kapcsold ki a telefonod.
+word|szó|n|d|I don't know this word.|Nem ismerem ezt a szót.
+wife|feleség|n|p|His wife is a doctor.|Orvos a felesége.
+fire|tűz|n|g|Stay away from the fire.|Maradj távol a tűztől.
+answer|válasz|n|d|I don't know the answer.|Nem tudom a választ.
+break|eltör; elromlik|v|w|Don't break it.|Ne törd el.
+month|hónap|n|d|I moved here last month.|Múlt hónapban költöztem ide.
+mother|anya|n|p|My mother is a teacher.|Anyám tanár.
+sometimes|néha|o|d|Sometimes I forget things.|Néha elfelejtek dolgokat.
+father|apa|n|p|His father is very tall.|Nagyon magas az apja.
+turn on|bekapcsol|v|d|Turn on the TV.|Kapcsold be a tévét.
+phone|telefon|n|w|My phone is dead.|Lemerült a telefonom.
+alone|egyedül|o|m|I don't want to be alone.|Nem akarok egyedül lenni.
+fight|harcol; verekszik|v|g|We have to fight together.|Együtt kell harcolnunk.
+road|út|n|t|This road is dangerous.|Ez az út veszélyes.
+hot|forró; meleg|a|d|Be careful, it's hot.|Vigyázz, forró.
+child|gyerek|n|p|The child is sleeping.|Alszik a gyerek.
+easy|könnyű|a|d|The test was easy.|Könnyű volt a teszt.
+behind|mögött|o|t|He is standing behind you.|Mögötted áll.
+meet|találkozik|v|p|Let's meet at eight.|Találkozzunk nyolckor.
+hear|hall|v|m|I can't hear you.|Nem hallak.
+bring|hoz; elhoz|v|d|Can you bring some water?|Tudsz hozni egy kis vizet?
+inside|bent; belül|o|t|Let's go inside.|Menjünk be.
+price|ár|n|d|The price is too high.|Túl magas az ár.
+meeting|megbeszélés; értekezlet|n|w|The meeting starts at ten.|Tízkor kezdődik a megbeszélés.
+king|király|n|g|The king is dead.|A király halott.
+player|játékos|n|g|She is the best player here.|Ő itt a legjobb játékos.
+song|dal|n|m|I love this song.|Imádom ezt a dalt.
+beautiful|gyönyörű; szép|a|d|What a beautiful day!|Micsoda gyönyörű nap!
+ready|kész; készen áll|a|g|Are you ready?|Készen állsz?
+outside|kint; kívül|o|t|The kids are outside.|Kint vannak a gyerekek.
+save|ment; megment|v|g|Save the game before you quit.|Mentsd el a játékot, mielőtt kilépsz.
+star|csillag|n|m|I can see a star.|Látok egy csillagot.
+street|utca|n|t|I live on this street.|Ebben az utcában lakom.
+plan|terv|n|w|What's the plan for today?|Mi a mai terv?
+hour|óra|n|w|It takes an hour.|Egy órába telik.
+follow|követ|v|g|Follow me to the exit.|Kövess a kijárathoz.
+strong|erős|a|g|The boss is too strong.|A főellenség túl erős.
+forget|elfelejt|v|d|Don't forget your keys.|Ne felejtsd el a kulcsaidat.
+send|küld; elküld|v|w|Send me a photo.|Küldj egy fotót.
+sleep|alszik|v|d|I need to sleep.|Aludnom kell.
+husband|férj|n|p|Her husband works at night.|Éjszaka dolgozik a férje.
+build|épít|v|w|They want to build a house.|Házat akarnak építeni.
+write|ír|v|d|Write your name here.|Írd ide a neved.
+door|ajtó|n|d|Close the door, please.|Csukd be az ajtót, kérlek.
+dark|sötét|a|m|It is dark outside.|Sötét van odakint.
+paper|papír|n|w|I need some paper.|Papírra van szükségem.
+walk|sétál; gyalogol|v|t|I walk to work.|Gyalog járok dolgozni.
+difficult|nehéz; bonyolult|a|d|This is a difficult question.|Ez nehéz kérdés.
+attack|támad; megtámad|v|g|Don't attack yet.|Még ne támadj.
+table|asztal|n|d|Your phone is on the table.|A telefonod az asztalon van.
+listen|hallgat; figyel|v|m|I listen to music every day.|Minden nap zenét hallgatok.
+sell|elad; árul|v|d|They sell fresh bread here.|Itt friss kenyeret árulnak.
+key|kulcs|n|g|I need a key for this door.|Kulcs kell nekem ehhez az ajtóhoz.
+fast|gyors; gyorsan|a|g|Your car is very fast.|Nagyon gyors az autód.
+speak|beszél|v|p|Do you speak English?|Beszélsz angolul?
+tonight|ma este|o|m|What are you doing tonight?|Mit csinálsz ma este?
+lose|veszít; elveszít|v|g|We can't lose now.|Most nem veszíthetünk.
+cold|hideg|a|d|It is very cold outside.|Nagyon hideg van kint.
+brother|fiútestvér; báty; öcs|n|p|I have one brother.|Egy fiútestvérem van.
+voice|hang|n|m|She has a beautiful voice.|Gyönyörű hangja van.
+tomorrow|holnap|o|d|I'll call you tomorrow.|Holnap felhívlak.
+eat|eszik|v|d|I want to eat something.|Szeretnék enni valamit.
+hate|utál; gyűlöl|v|p|I hate getting up early.|Utálok korán kelni.
+fall|esik; elesik|v|m|Be careful, don't fall.|Vigyázz, el ne ess.
+hair|haj|n|p|She has long hair.|Hosszú haja van.
+sea|tenger|n|t|The sea is cold today.|Hideg ma a tenger.
+bed|ágy|n|d|I am still in bed.|Még ágyban vagyok.
+message|üzenet|n|w|I got your message.|Megkaptam az üzeneted.
+travel|utazik|v|t|I want to travel more.|Többet szeretnék utazni.
+eye|szem|n|p|There's something in my eye.|Van valami a szememben.
+station|állomás; pályaudvar|n|t|Where is the station?|Hol van az állomás?
+straight|egyenes; egyenesen|o|t|Go straight ahead.|Menj egyenesen előre.
+interesting|érdekes|a|d|That's an interesting story.|Ez érdekes történet.
+river|folyó|n|t|The river is deep.|Mély a folyó.
+drive|vezet|v|t|I can't drive a car.|Nem tudok autót vezetni.
+funny|vicces|a|p|This film is really funny.|Ez a film tényleg vicces.
+dog|kutya|n|d|My dog is very friendly.|A kutyám nagyon barátságos.
+beach|tengerpart; strand|n|t|We spent the day on the beach.|A tengerparton töltöttük a napot.
+sad|szomorú|a|p|Why are you so sad?|Miért vagy ilyen szomorú?
+bridge|híd|n|t|Cross the bridge.|Menj át a hídon.
+boss|főnök|n|w|My boss is on holiday.|Szabadságon van a főnököm.
+bag|táska|n|d|Where is my bag?|Hol van a táskám?
+computer|számítógép|n|w|My computer is very slow.|Nagyon lassú a számítógépem.
+sick|beteg|a|p|He is sick today.|Ma beteg.
+score|pontszám; eredmény|n|g|What is your score?|Mennyi a pontszámod?
+finish|befejez|v|w|I finish work at five.|Ötkor végzek a munkával.
+drink|iszik|v|d|I drink a lot of coffee.|Sok kávét iszom.
+clean|tiszta|a|d|The kitchen is clean.|Tiszta a konyha.
+mouth|száj|n|p|Open your mouth.|Nyisd ki a szád.
+teacher|tanár|n|p|Our teacher is great.|Remek a tanárunk.
+airport|repülőtér|n|t|How far is the airport?|Milyen messze van a repülőtér?
+yesterday|tegnap|o|d|I saw him yesterday.|Tegnap láttam.
+evening|este|n|d|What do you do in the evening?|Mit csinálsz este?
+dinner|vacsora|n|d|Dinner is ready.|Kész a vacsora.
+dream|álom|n|m|It was only a dream.|Csak egy álom volt.
+slow|lassú|a|g|The internet is slow today.|Ma lassú az internet.
+hotel|szálloda|n|t|The hotel is near the beach.|A szálloda közel van a strandhoz.
+minute|perc|n|w|Wait a minute.|Várj egy percet.
+shop|bolt; üzlet|n|d|The shop is closed today.|Ma zárva van a bolt.
+map|térkép|n|g|Look at the map.|Nézd a térképet.
+tree|fa|n|d|There is a tree in front of the house.|Van egy fa a ház előtt.
+doctor|orvos|n|p|You should see a doctor.|Orvoshoz kellene menned.
+band|zenekar; együttes|n|m|My favourite band is from London.|A kedvenc együttesem londoni.
+village|falu|n|t|I grew up in a small village.|Egy kis faluban nőttem fel.
+choose|választ; kiválaszt|v|g|You can choose your character.|Kiválaszthatod a karaktered.
+screen|képernyő|n|w|Look at the screen.|Nézd a képernyőt.
+train|vonat|n|t|The train is late again.|Megint késik a vonat.
+sister|lánytestvér; nővér; húg|n|p|My sister lives abroad.|A nővérem külföldön él.
+letter|levél; betű|n|w|There is a letter for you.|Van egy leveled.
+weather|időjárás; idő|n|d|The weather is nice today.|Ma szép idő van.
+cat|macska|n|d|The cat is sleeping.|Alszik a macska.
+fix|megjavít|v|w|Can you fix my computer?|Meg tudod javítani a gépem?
+memory|emlék; memória|n|m|This is a happy memory.|Ez egy boldog emlék.
+window|ablak|n|d|Can I open the window?|Kinyithatom az ablakot?
+busy|elfoglalt|a|w|I'm busy right now.|Most elfoglalt vagyok.
+dance|táncol|v|m|Do you want to dance?|Akarsz táncolni?
+animal|állat|n|d|What is your favourite animal?|Mi a kedvenc állatod?
+angry|dühös; mérges|a|p|Are you angry with me?|Haragszol rám?
+breakfast|reggeli|n|d|What do you have for breakfast?|Mit reggelizel?
+sky|ég; égbolt|n|m|The sky is blue.|Kék az ég.
+holiday|szabadság; nyaralás|n|t|We need a holiday.|Szükségünk van egy nyaralásra.
+expensive|drága|a|d|That car is too expensive.|Az az autó túl drága.
+tired|fáradt|a|p|I'm really tired today.|Ma nagyon fáradt vagyok.
+warm|meleg|a|d|Put on something warm.|Vegyél fel valami meleget.
+smile|mosoly|n|m|You have a nice smile.|Szép mosolyod van.
+empty|üres|a|d|My glass is empty.|Üres a poharam.
+weak|gyenge|a|g|This shield is weak.|Ez a pajzs gyenge.
+clothes|ruha; ruhák|n|d|I need new clothes.|Új ruhákra van szükségem.
+afraid|fél; ijedt|a|p|I'm afraid of spiders.|Félek a pókoktól.
+cook|főz|v|d|I can't cook very well.|Nem tudok túl jól főzni.
+mountain|hegy|n|t|We climbed a mountain.|Megmásztunk egy hegyet.
+forever|örökké|o|m|Nothing lasts forever.|Semmi sem tart örökké.
+rain|eső|n|m|We danced in the rain.|Táncoltunk az esőben.
+shoot|lő|v|g|Don't shoot, it's me!|Ne lőj, én vagyok az!
+milk|tej|n|d|There is no milk.|Nincs tej.
+snow|hó|n|d|There is snow everywhere.|Mindenhol hó van.
+kiss|csók|n|m|She gave him a kiss.|Adott neki egy csókot.
+enemy|ellenség|n|g|The enemy is behind you.|Az ellenség mögötted van.
+lunch|ebéd|n|d|Let's have lunch at one.|Ebédeljünk egykor.
+ticket|jegy|n|t|I need a ticket to London.|Egy jegyre van szükségem Londonba.
+plane|repülő; repülőgép|n|t|Our plane leaves at noon.|Délben indul a gépünk.
+kitchen|konyha|n|d|She is in the kitchen.|A konyhában van.
+cheese|sajt|n|d|This cheese is really good.|Ez a sajt nagyon finom.
+cheap|olcsó|a|d|This shirt was cheap.|Ez az ing olcsó volt.
+item|tárgy|n|g|I found a rare item.|Találtam egy ritka tárgyat.
+meat|hús|n|d|I don't eat meat.|Nem eszem húst.
+fly|repül|v|t|I'm afraid to fly.|Félek repülni.
+leg|láb; lábszár|n|p|I broke my leg.|Eltörtem a lábam.
+laugh|nevet|v|p|You always make me laugh.|Mindig megnevettetsz.
+customer|vásárló; ügyfél|n|w|The customer is waiting.|Vár az ügyfél.
+cry|sír|v|m|Please don't cry.|Kérlek, ne sírj.
+fruit|gyümölcs|n|d|You should eat more fruit.|Több gyümölcsöt kellene enned.
+jump|ugrik|v|g|You can jump over it.|Át tudod ugrani.
+quiet|csendes|a|m|It is quiet here at night.|Éjjel csend van itt.
+chair|szék|n|d|This chair is broken.|Ez a szék törött.
+moon|hold|n|m|The moon is bright.|Fényes a hold.
+dirty|piszkos; koszos|a|d|My shoes are dirty.|Koszos a cipőm.
+arrive|megérkezik|v|t|When does the train arrive?|Mikor érkezik a vonat?
+tooth|fog|n|p|I lost a tooth.|Kiesett egy fogam.
+gate|kapu|n|g|The gate is closed.|A kapu zárva van.
+bored|unatkozik; unott|a|p|I'm bored at home.|Unatkozom otthon.
+sing|énekel|v|m|I can't sing at all.|Egyáltalán nem tudok énekelni.
+loud|hangos|a|m|The music is too loud.|Túl hangos a zene.
+passport|útlevél|n|t|Don't lose your passport.|Ne veszítsd el az útleveled.
+weapon|fegyver|n|g|This weapon is too slow.|Ez a fegyver túl lassú.
+egg|tojás|n|d|I eat an egg every morning.|Minden reggel eszem egy tojást.
+clever|okos; ügyes|a|p|That's a clever trick.|Ez ügyes trükk.
+shoe|cipő|n|d|I lost one shoe.|Elvesztettem az egyik cipőmet.
+quit|kilép; abbahagy|v|g|Please don't quit now.|Kérlek, most ne lépj ki.
+hungry|éhes|a|p|I'm not hungry yet.|Még nem vagyok éhes.
+vegetable|zöldség|n|d|Carrot is a vegetable.|A répa zöldség.
+guitar|gitár|n|m|He plays the guitar.|Gitározik.
+thirsty|szomjas|a|p|I'm thirsty after the match.|Szomjas vagyok a meccs után.
+hide|elbújik; elrejt|v|g|Hide behind the wall.|Bújj el a fal mögé.
+wash|mos; megmos|v|d|Wash your hands.|Moss kezet.
+pen|toll|n|w|Can I borrow a pen?|Kölcsönkérhetek egy tollat?
+tall|magas|a|p|Your brother is very tall.|Nagyon magas a bátyád.
+sword|kard|n|g|He has a long sword.|Hosszú kardja van.
+bread|kenyér|n|d|We need some bread.|Kell nekünk kenyér.
+flower|virág|n|d|She picked a flower.|Leszedett egy virágot.

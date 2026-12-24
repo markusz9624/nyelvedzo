@@ -1,0 +1,227 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		19101205BE45F16847E4D802 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A7789735474654DF82E897 /* AppStore.swift */; };
+		D632DD6EBCE9138A06D71511 /* Checker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA521D51E8D482672CE2851 /* Checker.swift */; };
+		DA4224AE62B992BFF677E030 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDA5740DEC99D0D9298258FF /* HomeView.swift */; };
+		EE1D18F233A18F8FE7380174 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9357E796B1FEE3F2E57DD5 /* Models.swift */; };
+		7F570AFB3D80F302516CCF6C /* Scheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA50797ADE68E1C689883C5 /* Scheduler.swift */; };
+		245B1D0F6F8802882FF76D53 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9AAD25DE46FBFFE97B50316 /* Session.swift */; };
+		A2C7253A4A2F60425C69033F /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE20EE5CD3EC650529DFE9B8 /* SessionView.swift */; };
+		FDB06A48DC3C4C45CF12DA74 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BF38CEC64CD7B2D881CB3C8 /* SettingsView.swift */; };
+		3CE9E92A18EC61DAA21A6072 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0C612EF37DEF6456204642 /* Theme.swift */; };
+		92BD27EEFD8E8B17905318D6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 60FA72A05281DB7609019B18 /* Assets.xcassets */; };
+		6595CE2D36BE19121E1ACC1A /* words.json in Resources */ = {isa = PBXBuildFile; fileRef = B9453E277F0E3AFF0B8FF965 /* words.json */; };
+		D0A7789735474654DF82E897 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		BAA521D51E8D482672CE2851 /* Checker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Checker.swift; sourceTree = "<group>"; };
+		BDA5740DEC99D0D9298258FF /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		5A9357E796B1FEE3F2E57DD5 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		4CA50797ADE68E1C689883C5 /* Scheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scheduler.swift; sourceTree = "<group>"; };
+		E9AAD25DE46FBFFE97B50316 /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		CE20EE5CD3EC650529DFE9B8 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		9BF38CEC64CD7B2D881CB3C8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		1F0C612EF37DEF6456204642 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		60FA72A05281DB7609019B18 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B9453E277F0E3AFF0B8FF965 /* words.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = words.json; sourceTree = "<group>"; };
+		D2A57DC1D883FD21FB995169 /* Nyelvedzo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nyelvedzo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		25D902C24283AB8CFBAC54DF = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19101205BE45F16847E4D802,
+				D632DD6EBCE9138A06D71511,
+				DA4224AE62B992BFF677E030,
+				EE1D18F233A18F8FE7380174,
+				7F570AFB3D80F302516CCF6C,
+				245B1D0F6F8802882FF76D53,
+				A2C7253A4A2F60425C69033F,
+				FDB06A48DC3C4C45CF12DA74,
+				3CE9E92A18EC61DAA21A6072,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B207167E5381C47682C6B4F = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92BD27EEFD8E8B17905318D6,
+				6595CE2D36BE19121E1ACC1A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F51EF3B9040A527832BEBBA = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FAD58DE7366495DB4650CFEF = {
+			isa = PBXGroup;
+			children = (
+				AAE3C71672121C2397F9F81F,
+				D6E4A9B6646C62FC48BAA6DD,
+			);
+			sourceTree = "<group>";
+		};
+		D6E4A9B6646C62FC48BAA6DD = {
+			isa = PBXGroup;
+			children = (
+				D2A57DC1D883FD21FB995169,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AAE3C71672121C2397F9F81F = {
+			isa = PBXGroup;
+			children = (
+				D0A7789735474654DF82E897,
+				BAA521D51E8D482672CE2851,
+				BDA5740DEC99D0D9298258FF,
+				5A9357E796B1FEE3F2E57DD5,
+				4CA50797ADE68E1C689883C5,
+				E9AAD25DE46FBFFE97B50316,
+				CE20EE5CD3EC650529DFE9B8,
+				9BF38CEC64CD7B2D881CB3C8,
+				1F0C612EF37DEF6456204642,
+				60FA72A05281DB7609019B18,
+				B9453E277F0E3AFF0B8FF965,
+			);
+			path = Nyelvedzo;
+			sourceTree = "<group>";
+		};
+		42AEFBAE01D2DFD981F7DA7D /* Nyelvedzo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD5B959833E219C36151D647;
+			buildPhases = (
+				25D902C24283AB8CFBAC54DF,
+				8F51EF3B9040A527832BEBBA,
+				9B207167E5381C47682C6B4F,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Nyelvedzo;
+			productName = Nyelvedzo;
+			productReference = D2A57DC1D883FD21FB995169;
+			productType = "com.apple.product-type.application";
+		};
+		4DC844ABCCFC0D132D087C1C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 2CA666E9AB7FD185F98B8152;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = hu;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				hu,
+				Base,
+			);
+			mainGroup = FAD58DE7366495DB4650CFEF;
+			productRefGroup = D6E4A9B6646C62FC48BAA6DD;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D,
+			);
+		};
+		B69466B536F8CE43B6356EC1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		64E1E1CBE1CA8E88EF3A838A = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		626726E60BD1215F36719A30 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Nyelvedzo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nyelvedző";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nyelvedzo.k7m4q2;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E7D707A26E7F7B6FF52C489C = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Nyelvedzo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nyelvedző";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nyelvedzo.k7m4q2;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		2CA666E9AB7FD185F98B8152 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B69466B536F8CE43B6356EC1,
+				64E1E1CBE1CA8E88EF3A838A,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DD5B959833E219C36151D647 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				626726E60BD1215F36719A30,
+				E7D707A26E7F7B6FF52C489C,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 4DC844ABCCFC0D132D087C1C /* Project object */;
+}

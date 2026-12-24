@@ -1,0 +1,52 @@
+# szint (A alap, K közép, F felső)|mondat, benne ___|helyes;rossz;rossz|magyar mondat|magyarázat
+A|She ___ me a secret.|told;said;spoke;talked|Elmondott nekem egy titkot.|tell után jön, hogy kinek (tell me). A say után nem: say something.
+A|What did you ___?|say;tell;speak;talk|Mit mondtál?|say = kimond valamit. A tell mellé személy kell: tell me.
+A|Do you ___ English?|speak;say;tell;talk|Beszélsz angolul?|Nyelveknél mindig speak: speak English.
+A|I have to ___ my homework.|do;make|Meg kell csinálnom a házimat.|do = feladatot elvégez (homework, work). make = létrehoz valamit.
+A|Don't ___ a mistake.|make;do|Ne hibázz.|Állandó kapcsolat: make a mistake.
+A|Can you ___ me a favour?|do;make|Megtennél nekem egy szívességet?|Állandó kapcsolat: do someone a favour.
+A|I ___ TV every evening.|watch;look;see|Minden este tévét nézek.|watch = mozgó dolgot figyel hosszabban: watch TV.
+A|___ at this picture!|Look;Watch;See|Nézd ezt a képet!|look at = ránéz valamire. A look mellé at kell.
+A|I ___ to music on the bus.|listen;hear|Zenét hallgatok a buszon.|listen to = szándékosan hallgat. hear = meghall.
+A|Did you ___ that noise?|hear;listen|Hallottad azt a zajt?|hear = magától meghall. listen to = figyelve hallgat.
+A|I'm ___ my keys.|looking for;looking at;looking after|A kulcsaimat keresem.|look for = keres, look at = ránéz, look after = vigyáz rá.
+A|Can I ___ your pen?|borrow;lend|Kölcsönkérhetem a tollad?|borrow = kölcsönkér, lend = kölcsönad.
+A|Can you ___ me some money?|lend;borrow|Tudsz nekem kölcsönadni egy kis pénzt?|lend = kölcsönad. Aki adja, az lend.
+A|I need some ___.|money;moneys;a money|Szükségem van egy kis pénzre.|A money nem megszámlálható: nincs a money és többes szám.
+A|He is 20 years ___.|old;age;aged|20 éves.|Életkor: be ... years old, tehát he is 20 years old.
+A|I ___ 25 years old.|am;have|25 éves vagyok.|Az életkor be-vel megy: I am 25, nem I have 25.
+A|There are too many ___ here.|people;peoples;persons|Túl sok ember van itt.|A person többes száma people. A people mellé nem kell -s.
+A|I'm good ___ games.|at;in;on|Jó vagyok a játékokban.|good at = jó valamiben. Magyarul -ban, angolul at.
+A|I was born ___ 1995.|in;on;at|1995-ben születtem.|Évszám és hónap előtt in.
+A|See you ___ Monday.|on;in;at|Hétfőn találkozunk.|Napok előtt on.
+A|The film starts ___ eight.|at;on;in|Nyolckor kezdődik a film.|Óra előtt at.
+K|I need your ___.|advice;advise;advices|Szükségem van a tanácsodra.|advice = tanács (főnév, nincs többes száma). advise = tanácsol (ige).
+K|She ___ me to see a doctor.|advised;adviced;suggested|Azt tanácsolta, hogy menjek orvoshoz.|advise someone to do. A suggest nem áll így: suggest going.
+K|The weather can ___ your mood.|affect;effect|Az időjárás hatással lehet a hangulatodra.|affect = hat valamire (ige). effect = hatás (főnév).
+K|We had to ___ a decision.|make;do;bring|Döntést kellett hoznunk.|make a decision. Magyarul hoz, angolul make.
+K|I'm really ___ in history.|interested;interesting|Nagyon érdekel a történelem.|-ed = amit te érzel, -ing = amilyen a dolog.
+K|The lesson was so ___.|boring;bored|Annyira unalmas volt az óra.|boring = unalmas dolog. bored = aki unatkozik.
+K|He is taller ___ me.|than;then|Magasabb nálam.|than = összehasonlítás. then = aztán, akkor.
+K|I don't want to ___ this match.|lose;loose|Nem akarom elveszíteni ezt a meccset.|lose = veszít (egy o). loose = laza (két o).
+K|I look forward to ___ you.|seeing;see|Várom, hogy lássalak.|look forward to után -ing alak jön.
+K|I'm used to ___ early.|getting up;get up|Hozzá vagyok szokva a korai keléshez.|be used to + -ing = hozzászokott. used to + ige = régen szokott.
+K|How ___ money do you have?|much;many|Mennyi pénzed van?|Megszámlálhatatlan: much. Megszámlálható: many.
+K|There are ___ cars today.|fewer;less|Ma kevesebb autó van.|fewer = megszámlálható, less = megszámlálhatatlan.
+K|I've lived here ___ 2015.|since;for|2015 óta élek itt.|since = kezdőpont (2015). for = időtartam (ten years).
+K|I've known her ___ ten years.|for;since|Tíz éve ismerem.|for = időtartam. since = kezdőpont.
+K|Finish it ___ Friday.|by;until|Fejezd be péntekig.|by = legkésőbb addig. until = végig, egészen addig.
+K|I'll wait ___ you come back.|until;by|Várok, amíg visszajössz.|until = folyamatosan addig. by = határidő.
+K|Could you ___ me to call him?|remind;remember|Emlékeztetnél, hogy hívjam fel?|remind = emlékeztet valakit. remember = emlékszik.
+K|He ___ his hand to ask.|raised;rose|Feltette a kezét, hogy kérdezzen.|raise = felemel valamit. rise (rose) = magától emelkedik.
+F|The ___ reason was money.|principal;principle|A fő ok a pénz volt.|principal = fő, legfontosabb. principle = elv.
+F|It has a positive ___ on health.|effect;affect|Jó hatással van az egészségre.|effect = hatás (főnév). affect = hat (ige).
+F|What are you trying to ___?|imply;infer|Mire akarsz célozni?|imply = a beszélő sugall. infer = a hallgató következtet.
+F|You'd better ___ a doctor.|see;to see;seeing|Jobb lenne, ha orvoshoz mennél.|had better után az ige alapalakja áll, to nélkül.
+F|___ the rain, we went out.|Despite;Although;In spite|Az eső ellenére elmentünk.|despite + főnév. although + egész mondat. in spite mellé of kell.
+F|Hardly had I arrived ___ it began.|when;than|Alig érkeztem meg, elkezdődött.|hardly ... when, de no sooner ... than.
+F|He was ___ to murder.|sentenced for;convicted of;accused with|Gyilkosságért elítélték.|convicted of = bűnösnek talált valamiben.
+F|I'd rather you ___ here.|didn't smoke;don't smoke|Inkább ne dohányozz itt.|would rather + másik személy után múlt idejű alak jön.
+F|She insisted ___ paying.|on;to;for|Ragaszkodott hozzá, hogy ő fizessen.|insist on + -ing.
+F|I ___ with your proposal.|concur;consist;confer|Egyetértek a javaslatával.|concur with = egyetért (hivatalos). consist of = áll valamiből.
+F|We ran ___ of time.|out;off;away|Kifutottunk az időből.|run out of = kifogy valamiből.
+F|It's no use ___ about it.|complaining;to complain;complain|Nincs értelme panaszkodni miatta.|it's no use után -ing alak jön.
