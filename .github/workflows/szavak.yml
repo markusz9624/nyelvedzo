@@ -1,8 +1,8 @@
-name: Szócsomag közzététele
+name: Webapp és szócsomag közzététele
 on:
   push:
     branches: [main]
-    paths: ['szerver/**', '.github/workflows/szavak.yml']
+    paths: ['web/**', 'szerver/**', '.github/workflows/szavak.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +22,10 @@ jobs:
         with:
           node-version: 22
       - name: Szavak ellenőrzése és összeállítása
-        run: node szerver/server.js --site oldal
+        run: |
+          cp -r web oldal
+          sed -i "s/__BUILD__/${GITHUB_SHA::12}/" oldal/sw.js
+          node szerver/server.js --site oldal
       - uses: actions/upload-pages-artifact@v3
         with:
           path: oldal

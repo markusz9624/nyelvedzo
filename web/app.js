@@ -1,0 +1,237 @@
+import * as C from './core.js';
+
+const KEY = 'nyelvedzo';
+const $app = document.getElementById('app');
+let lib = null, planner = null, p = C.freshProgress(), saveOk = true, session = null, reloadWaiting = false;
+
+// --- Mentés ---
+try { p = C.readProgress(JSON.parse(localStorage.getItem(KEY) || 'null')) || p; } catch { saveOk = false; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(p)); saveOk = true; } catch { saveOk = false; } };
+
+// --- Felolvasás a telefon saját hangjával ---
+const tts = 'speechSynthesis' in window ? window.speechSynthesis : null;
+let voice = null;
+const pickVoice = () => {
+  const en = (tts?.getVoices() || []).filter((v) => /^en[-_]US/i.test(v.lang));
+  voice = en.find((v) => /premium|enhanced/i.test(v.name)) || en.find((v) => v.default) || en.find((v) => /samantha|ava|allison/i.test(v.name)) || en[0] || null;
+};
+if (tts) { pickVoice(); tts.addEventListener?.('voiceschanged', pickVoice); }
+function say(text, slow) {
+  if (!tts) return;
+  tts.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; if (voice) u.voice = voice;
+  u.rate = slow ? 0.55 : 0.9;
+  tts.speak(u);
+}
+
+// --- Felületépítés ---
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat().filter((x) => x != null && x !== false));
+  return el;
+}
+const btn = (label, cls, onclick, more) => h('button', { type: 'button', class: cls, onclick, ...more }, label);
+const chip = (label, on, onclick) => btn(label, 'chip', onclick, { 'aria-pressed': String(on) });
+const en = (tag, cls, text) => h(tag, { class: cls, lang: 'en' }, text);
+function show(keepScroll, ...kids) { $app.replaceChildren(...kids.flat().filter(Boolean)); if (!keepScroll) scrollTo(0, 0); }
+const header = (title, back) => [btn('Vissza', 'link', back), h('h1', {}, title)];
+
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent);
+
+function home() {
+  session = null;
+  if (reloadWaiting) return location.reload();
+  const today = C.dayOf(), due = planner.due(p, today).length;
+  const soon = (cls, title, info, note) => h('div', { class: `branch ${cls}` }, h('span', {}, note), h('span', {}, h('b', {}, title), info));
+  show(false, h('div', { class: 'stack' },
+    h('h1', {}, 'Mit gyakorolsz ma?'),
+    !standalone() && isApple && h('div', { class: 'panel' }, h('h2', {}, 'Tedd ki a kezdőképernyőre'),
+      h('p', { class: 'small' }, 'Safariban: Megosztás gomb, majd „Főképernyőhöz adás”. Ezt még a tanulás előtt tedd meg, mert az ikonról nyitott app külön menti a haladást.')),
+    !saveOk && h('div', { class: 'panel' }, h('h2', {}, 'A haladás nem mentődik'), h('p', { class: 'small' }, 'A böngésző nem engedi a tárolást. Privát ablakban ez mindig így van.')),
+    btn([h('span', {}, due ? `${due} szó vár ismétlésre` : `${C.LEVELS[p.level]} szint`), h('span', {}, h('b', {}, 'Lexika'), 'Szóhasználat és helyesírás')], 'branch lexika', lexika),
+    soon('nyelvtan', 'Nyelvtan', 'Szabályok és mondatépítés', 'Készül, ez a következő rész'),
+    soon('kommunikacio', 'Kommunikáció', 'Párbeszéd, hallás, kiejtés', 'Készül, a nyelvtan után jön'),
+    h('div', { class: 'two' }, btn('Haladásom', 'big light', stats), btn('Beállítások', 'big light', () => settings()))));
+}
+
+function lexika(keep) {
+  const today = C.dayOf(), all = planner.due(p, today).length, due = Math.min(all, C.REVIEWS);
+  const fresh = planner.newWords(p, all > C.BACKLOG ? 0 : C.newLeft(p, today)).length, finished = !planner.newWords(p, 1).length;
+  const text = finished ? `${due ? `${due} ismétlés. ` : ''}Elfogytak az új szavak ezen a szinten a választott témákban. A Beállításokban válthatsz szintet.`
+    : due && fresh ? `${due} ismétlés és ${fresh} új szó` : due ? `${due} ismétlés` : fresh ? `${fresh} új szó` : 'Mára kész vagy. Ha van kedved, gyakorolj szabadon.';
+  const tile = (mode, title, info) => btn([h('b', {}, title), h('span', {}, info)], 'tile', () => start(mode));
+  const dir = (id, label) => chip(label, p.direction === id, () => { p.direction = id; save(); lexika(true); });
+  show(keep === true, h('div', { class: 'stack' }, ...header('Lexika', home),
+    h('div', { class: 'today' }, h('h1', {}, 'Mai edzés'), h('p', { class: 'small' }, text), btn('Indítás', 'big light', () => start('daily'), { disabled: !due && !fresh })),
+    h('h2', { class: 'gapup' }, 'Szabad gyakorlás'),
+    h('div', { class: 'two' }, tile('usage', 'Szóhasználat', 'Melyik szó illik a mondatba?'), tile('spelling', 'Helyesírás', 'Írd be betűre pontosan'),
+      tile('pairs', 'Kevert párok', 'say vagy tell? do vagy make?'), tile('dictation', 'Diktálás', 'Hallgasd meg, és írd le')),
+    h('h2', { class: 'gapup' }, 'Fordítás'),
+    h('div', { class: 'three' }, dir('huEn', 'Magyar → angol'), dir('enHu', 'Angol → magyar'), dir('mixed', 'Vegyes')),
+    btn('Fordítás indítása', 'big', () => start('translate')),
+    h('h2', { class: 'gapup' }, 'Témák'),
+    h('div', { class: 'three' }, Object.entries(C.TOPICS).map(([id, label]) => chip(label, p.topics.includes(id), () => {
+      const next = p.topics.includes(id) ? p.topics.filter((t) => t !== id) : [...p.topics, id];
+      if (next.length) { p.topics = next; save(); }
+      lexika(true);
+    })))));
+}
+
+// --- Gyakorlás ---
+let typed = '', picked = null, backTo = () => lexika();
+function start(mode, back = () => lexika()) {
+  backTo = back;
+  session = new C.Session(mode, planner, p);
+  enter();
+}
+function enter() {
+  typed = ''; picked = null;
+  task();
+  const ex = session.current;
+  if (!ex) return;
+  if (['intro', 'recognize', 'dictation'].includes(ex.type)) say(ex.w.en);
+  document.querySelector('.field')?.focus({ preventScroll: true });
+}
+function answer(a) {
+  if (session.locked) return;
+  session.submit(a); save(); task(true);
+  if (session.locked && session.current.w) say(session.current.w.en);
+  if (!session.locked) document.querySelector('.field')?.focus({ preventScroll: true });
+  else document.querySelector('.feedback')?.scrollIntoView({ block: 'nearest' });
+}
+function task(keep) {
+  const s = session, ex = s.current;
+  if (!ex) return summary();
+  const { w, i } = ex, v = s.verdict;
+  const sound = () => tts && h('div', { class: 'two' }, btn('Meghallgatom', 'big pale', () => say(w.en)), btn('Lassan', 'big pale', () => say(w.en, true)));
+  const kind = (t) => h('p', { class: 'kind' }, t);
+  const field = (label, lang) => {
+    const el = h('input', { class: 'field', type: 'text', lang, 'aria-label': label, placeholder: label, autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done', disabled: s.locked,
+      oninput: (e) => { typed = e.target.value; const b = document.getElementById('check'); if (b) b.textContent = typed.trim() ? 'Ellenőrzés' : 'Nem tudom'; },
+      onkeydown: (e) => { if (e.key === 'Enter' && !e.isComposing && typed.trim()) { e.preventDefault(); answer(typed); } } });
+    el.value = typed;
+    return el;
+  };
+  const choices = (right, lang) => h('div', { class: 'opts' }, ex.options.map((o) => {
+    const good = s.locked && o === right, bad = s.locked && o === picked && o !== right;
+    return btn([h('span', { lang }, o), good && h('span', {}, '✓ helyes'), bad && h('span', {}, '✗ hibás')], `opt${good ? ' right' : ''}${bad ? ' bad' : ''}`, () => { if (!s.locked) { picked = o; answer(o); } }, { disabled: s.locked });
+  }));
+  const q = {
+    intro: () => [kind('Új szó'), en('h1', 'word', w.en), h('p', { class: 'prompt' }, C.huText(w)), sound(),
+      h('div', { class: 'panel' }, en('p', 'sentence', w.ex), h('p', {}, w.exHu), tts && btn('Mondat meghallgatása', 'link', () => say(w.ex)))],
+    recognize: () => [kind('Mit jelent?'), en('h1', 'word', w.en), sound(), choices(C.huText(w), 'hu')],
+    gap: () => [kind('Melyik szó illik a mondatba?'), en('h1', 'prompt', C.gapped(w)), h('p', {}, w.exHu), choices(w.en, 'en')],
+    pair: () => [kind('Melyik a helyes?'), en('h1', 'prompt', i.text.replace('___', '_____')), h('p', {}, i.hu), choices(i.answer, 'en')],
+    type: () => [kind('Írd be angolul'), h('h1', { class: 'prompt' }, C.huText(w)), en('p', 'sentence', C.gapped(w)), h('p', {}, w.exHu),
+      ex.hint && h('p', { class: 'small' }, `Kezdőbetű: ${w.en[0]}, ${w.en.length} karakter`), field('angolul', 'en')],
+    dictation: () => [kind('Írd le, amit hallasz'), sound() || h('p', {}, 'Ez a böngésző nem tud felolvasni. Lépj tovább a „Nem tudom” gombbal.'), s.locked && h('p', { class: 'prompt' }, C.huText(w)), field('angolul', 'en')],
+    toHu: () => [kind('Írd be magyarul'), en('h1', 'word', w.en), sound(), en('p', '', w.ex), field('magyarul', 'hu')],
+  }[ex.type]();
+  let fb = null;
+  if (v) {
+    const title = v.synonym ? 'Majdnem!' : v.ok ? 'Helyes!' : C.MISTAKES[v.kind];
+    fb = h('div', { class: 'panel feedback', role: 'status' }, h('h2', {}, title),
+      v.kind === 'spelling' && !v.ok && h('div', { class: 'letters', 'aria-hidden': 'true' }, C.marks(s.typed, w.en).map(([c, ok]) => h('span', { class: ok ? '' : 'no' }, c === ' ' ? '\u00a0' : c))),
+      v.note && h('p', {}, v.note),
+      ex.type === 'toHu' && !v.ok && !v.synonym && s.typed.trim() && btn('Jól tudtam, csak más szóval', 'link', () => { s.acceptAnyway(); save(); task(true); }));
+  }
+  let foot;
+  if (ex.type === 'intro') foot = [btn('Megjegyeztem, tovább', 'big', () => { s.introSeen(); enter(); }), btn('Ezt már tudom', 'link center', () => { s.claimKnown(); enter(); })];
+  else if (s.locked) foot = [btn('Tovább', 'big', () => { s.next(); enter(); })];
+  else if (!ex.options) foot = [btn(typed.trim() ? 'Ellenőrzés' : 'Nem tudom', 'big', () => answer(typed), { id: 'check' })];
+  show(keep, h('div', { class: 'top' }, btn('Kilépés', 'link', () => { tts?.cancel(); session = null; backTo(); }),
+    h('div', { class: 'bar', role: 'progressbar', 'aria-label': 'Haladás', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(s.fraction * 100) }, h('i', { style: `width:${s.fraction * 100}%` }))),
+  h('div', { class: 'task' }, q, fb), foot && h('div', { class: 'foot' }, foot));
+}
+function summary() {
+  const s = session, close = btn('Bezárás', 'big', () => { session = null; backTo(); });
+  if (!s.asked) return show(false, h('div', { class: 'stack' }, h('h1', {}, 'Most nincs feladat'), h('p', {}, 'Mára minden megvan. Holnap jönnek az új ismétlések.'), close));
+  if (s.mode === 'placement') return show(false, h('div', { class: 'stack' }, h('h1', {}, `Javasolt szint: ${C.LEVELS[s.suggested]}`),
+    Object.entries(C.LEVELS).map(([l, t]) => h('p', {}, `${t}: ${s.placement[l] || 0} / 8 jó`)),
+    btn('Ezt a szintet választom', 'big blue', () => { p.level = s.suggested; save(); session = null; backTo(); }), close));
+  show(false, h('div', { class: 'stack' }, h('h1', {}, 'Kész vagy!'), h('p', { class: 'sentence' }, `Elsőre jó: ${s.firstTry} / ${s.asked}`),
+    s.learned > 0 && h('p', {}, `Új szó ebben a körben: ${s.learned}`),
+    s.weak.length > 0 && h('div', { class: 'panel' }, h('h2', {}, 'Ezeket holnap újra hozom'), s.weak.map((w) => h('p', {}, en('b', '', w.en), h('br'), C.huText(w)))), close));
+}
+
+function stats() {
+  const cards = Object.values(p.cards), today = C.dayOf(), week = Array.from({ length: 7 }, (_, k) => p.days[today - k] || 0);
+  const row = (t, n) => h('div', { class: 'row' }, h('span', { class: 'small' }, t), h('b', {}, String(n)));
+  const n = (a, b) => cards.filter((c) => c.stage >= a && c.stage <= b).length;
+  show(false, h('div', { class: 'stack' }, ...header('Haladásom', home),
+    h('div', { class: 'panel' }, h('h2', {}, 'Szavak'), Object.entries(C.LEVELS).map(([l, t]) => {
+      const all = lib.words.filter((w) => w.level === l), seen = all.filter((w) => p.cards[w.en]).length;
+      return h('div', { class: 'stack', style: 'gap:6px' }, row(t, `${seen} / ${all.length}`), h('div', { class: 'bar', style: 'flex:none' }, h('i', { style: `width:${100 * seen / Math.max(1, all.length)}%` })));
+    })),
+    h('div', { class: 'panel' }, h('h2', {}, 'Milyen erősek?'), row('Friss, még segítség kell', n(1, 2)), row('Alakul, segítség nélkül is megy', n(3, 4)), row('Biztos', n(5, 5))),
+    h('div', { class: 'panel' }, h('h2', {}, 'Miért hibázol?'), Object.entries(C.MISTAKES).map(([k, t]) => row(t, p.mistakes[k] || 0))),
+    h('div', { class: 'panel' }, h('h2', {}, 'Az elmúlt 7 nap'), row('Ennyi napon gyakoroltál', week.filter(Boolean).length), row('Válaszok', week.reduce((a, b) => a + b, 0)))));
+}
+
+function settings(note, keep) {
+  const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    let next = null;
+    try { next = C.readProgress(JSON.parse(await f.text())); } catch { /* lent kezeljük */ }
+    if (!next) return settings('Ez nem Nyelvedző mentés, nem változott semmi.', true);
+    if (!confirm(`A mentésben ${Object.keys(next.cards).length} szó van. Felülírja a mostani haladásodat (${Object.keys(p.cards).length} szó). Mehet?`)) return settings('Nem változott semmi.', true);
+    p = next; save(); settings('Visszatöltve.', true);
+  } });
+  const backup = async () => {
+    const f = new File([JSON.stringify(p)], `nyelvedzo-mentes-${new Date().toLocaleDateString('sv')}.json`, { type: 'application/json' });
+    if (isApple && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch { /* megszakítva */ } return; }
+    const a = h('a', { href: URL.createObjectURL(f), download: f.name });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  show(keep, h('div', { class: 'stack' }, ...header('Beállítások', home),
+    h('h2', {}, 'Szint a Lexikában'),
+    h('div', { class: 'three' }, Object.entries(C.LEVELS).map(([l, t]) => chip(t, p.level === l, () => { p.level = l; save(); settings('', true); }))),
+    h('p', { class: 'small' }, `${C.LEVEL_INFO[p.level]}. ${lib.words.filter((w) => w.level === p.level).length} szó. Váltáskor a már tanult szavak ismétlése megmarad.`),
+    btn('Nem tudom, mérd fel', 'big', () => start('placement', () => settings())),
+    h('h2', { class: 'gapup' }, 'Új szavak naponta'),
+    h('div', { class: 'four' }, [5, 10, 15, 20].map((n) => chip(String(n), p.newPerDay === n, () => { p.newPerDay = n; save(); settings('', true); }))),
+    h('p', { class: 'small' }, 'Minden új szó a következő napokban ismétlést is jelent. Kezdésnek a 10 kényelmes.'),
+    h('h2', { class: 'gapup' }, 'Hang'),
+    btn('Hang kipróbálása', 'big light', () => say('Hello! Can you hear me?')),
+    h('p', { class: 'small' }, 'Ha nem hallod, kapcsold ki az iPhone néma módját, és nézd meg a hangerőt.'),
+    h('h2', { class: 'gapup' }, 'Biztonsági mentés'),
+    h('p', { class: 'small' }, 'A haladásod csak ezen a készüléken van. Néha mentsd el egy fájlba.'),
+    h('div', { class: 'two' }, btn('Mentés fájlba', 'big light', backup), btn('Visszatöltés', 'big light', () => file.click())), file,
+    note && h('p', { class: 'small', role: 'status' }, note),
+    h('p', { class: 'small gapup' }, `Szócsomag: ${lib.words.length} szó, ${lib.pairs.length} kevert pár. Magától frissül.`)));
+}
+
+// --- Indulás és frissítés ---
+const valid = (x) => x && Array.isArray(x.words) && Array.isArray(x.pairs) && x.words.length >= 50 && x.words.every((w) => w.en && Array.isArray(w.hu) && w.hu.length && w.ex) && x.pairs.every((i) => i.text && i.answer && i.wrong?.length);
+async function load() {
+  const r = await fetch('api/content', { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const x = await r.json();
+  if (!valid(x)) throw new Error('hibás csomag');
+  return x;
+}
+async function boot() {
+  try { lib = await load(); } catch {
+    return show(false, h('div', { class: 'stack' }, h('h1', {}, 'Nem sikerült betölteni'), h('p', {}, 'Az első indításhoz internet kell. Utána net nélkül is működik.'), btn('Újra', 'big', () => location.reload())));
+  }
+  planner = new C.Planner(lib);
+  home();
+}
+boot();
+navigator.storage?.persist?.().catch(() => {});
+
+if ('serviceWorker' in navigator) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
+  // Új változat: gyakorlás közben nem tölt újra, csak a kezdőlapra lépéskor.
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; if (session) reloadWaiting = true; else location.reload(); });
+}
