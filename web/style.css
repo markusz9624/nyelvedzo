@@ -9,7 +9,7 @@ h2 { font-size:17px; font-weight:700; }
 button,input,select { font:inherit; color:inherit; }
 button { border:0; cursor:pointer; touch-action:manipulation; }
 button:active { opacity:.75; }
-button:focus-visible,input:focus-visible,a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+button:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
 .stack { display:flex; flex-direction:column; gap:14px; }
 .wait { padding:40px 0; text-align:center; }
 .small { font-size:15px; }
@@ -55,3 +55,15 @@ button:focus-visible,input:focus-visible,a:focus-visible { outline:3px solid var
 .letters .no { background:var(--ink); color:#fff; }
 .row { display:flex; justify-content:space-between; gap:16px; } .row b { white-space:nowrap; }
 .gapup { margin-top:8px; }
+.vizsga { background:var(--ink); color:#fff; }
+.today.dark { background:var(--ink); }
+.read { font-size:18px; line-height:1.55; }
+.pre { white-space:pre-line; }
+.opt.sel { background:var(--blue); color:#fff; }
+.panel .opt { background:var(--paper); } .panel .opt.sel { background:var(--blue); } .panel .opt.right { background:var(--mint); } .panel .opt.bad { background:var(--ink); }
+.inline .opts { flex-direction:row; flex-wrap:wrap; } .inline .opt { flex:1 1 90px; justify-content:center; min-height:48px; padding:8px; }
+.gap { color:var(--blue); white-space:nowrap; } .gap.yes { background:var(--mint); color:var(--ink); border-radius:6px; padding:0 4px; } .gap.nope { background:var(--ink); color:#fff; border-radius:6px; padding:0 4px; }
+.area { width:100%; border:2px solid var(--blue); border-radius:16px; padding:14px; font:18px/1.5 system-ui,sans-serif; background:#fff; color:var(--ink); resize:vertical; }
+.tick { display:flex; gap:12px; align-items:center; min-height:44px; } .tick input { width:22px; height:22px; flex:none; accent-color:var(--blue); }
+summary { min-height:44px; display:flex; align-items:center; font-weight:600; color:var(--blue); cursor:pointer; } details { display:block; } details p { margin:6px 0; }
+.stick { position:sticky; top:0; background:var(--paper); z-index:1; padding-top:env(safe-area-inset-top); }

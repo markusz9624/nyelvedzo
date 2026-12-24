@@ -19,6 +19,8 @@ A `tartalom` mappában szövegszerkesztővel írj egy új sort az `alap.txt`, `k
 
 Nem kell újraindítani semmit. Ha elírtál valamit, a Terminal kiírja a hibás sort, és addig a régi változat marad kint.
 
+A vizsgafeladatok a `vizsga.json` fájlban vannak, a kevert szópárok a `parok.txt`-ben.
+
 ## Interneten keresztül, GitHubbal
 
 A GitHub nem futtat folyamatosan Node.js szervert, de itt nem is kell: minden feltöltéskor lefuttatja a `server.js` ellenőrzését, és az elkészült szócsomagot közzéteszi a GitHub Pages oldalon.

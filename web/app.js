@@ -55,6 +55,7 @@ function home() {
       h('p', { class: 'small' }, 'Safariban: Megosztás gomb, majd „Főképernyőhöz adás”. Ezt még a tanulás előtt tedd meg, mert az ikonról nyitott app külön menti a haladást.')),
     !saveOk && h('div', { class: 'panel' }, h('h2', {}, 'A haladás nem mentődik'), h('p', { class: 'small' }, 'A böngésző nem engedi a tárolást. Privát ablakban ez mindig így van.')),
     btn([h('span', {}, due ? `${due} szó vár ismétlésre` : `${C.LEVELS[p.level]} szint`), h('span', {}, h('b', {}, 'Lexika'), 'Szóhasználat és helyesírás')], 'branch lexika', lexika),
+    lib.exam && btn([h('span', {}, 'Alapfok, B1'), h('span', {}, h('b', {}, 'Vizsga'), 'Olvasás, hallás, lyukas szöveg, írás')], 'branch vizsga', exam),
     soon('nyelvtan', 'Nyelvtan', 'Szabályok és mondatépítés', 'Készül, ez a következő rész'),
     soon('kommunikacio', 'Kommunikáció', 'Párbeszéd, hallás, kiejtés', 'Készül, a nyelvtan után jön'),
     h('div', { class: 'two' }, btn('Haladásom', 'big light', stats), btn('Beállítások', 'big light', () => settings()))));
@@ -158,6 +159,141 @@ function summary() {
   show(false, h('div', { class: 'stack' }, h('h1', {}, 'Kész vagy!'), h('p', { class: 'sentence' }, `Elsőre jó: ${s.firstTry} / ${s.asked}`),
     s.learned > 0 && h('p', {}, `Új szó ebben a körben: ${s.learned}`),
     s.weak.length > 0 && h('div', { class: 'panel' }, h('h2', {}, 'Ezeket holnap újra hozom'), s.weak.map((w) => h('p', {}, en('b', '', w.en), h('br'), C.huText(w)))), close));
+}
+
+// --- Vizsgafelkészülés ---
+const KINDS = { reading: 'Olvasott szöveg', listening: 'Hallott szöveg', cloze: 'Lyukas szöveg', writing: 'Írás' };
+const itemsOf = (kind, t) => (kind === 'cloze' ? t.gaps : t.qs);
+let player = 0;
+function stopAudio() { player++; tts?.cancel(); }
+function playLines(lines, slow, done) {
+  if (!tts) return;
+  stopAudio();
+  const mine = player, ens = tts.getVoices().filter((v) => /^en[-_](US|GB)/i.test(v.lang));
+  const second = ens.find((v) => /^en[-_]GB/i.test(v.lang) && v !== voice) || ens.find((v) => v !== voice) || voice;
+  let k = 0;
+  const step = () => {
+    if (mine !== player) return;
+    if (k >= lines.length) return done?.();
+    const [who, text] = lines[k++], u = new SpeechSynthesisUtterance(text), v = who === 'A' ? voice : second;
+    u.lang = v?.lang || 'en-US'; if (v) u.voice = v;
+    u.rate = slow ? 0.7 : 0.9; if (who !== 'A' && second === voice) u.pitch = 0.7;
+    u.onend = () => setTimeout(step, 350); u.onerror = () => { if (mine === player) done?.(); };
+    playLines.keep = u; tts.speak(u);
+  };
+  step();
+}
+function exam() {
+  stopAudio(); session = null;
+  const list = (kind) => [h('h2', { class: 'gapup' }, KINDS[kind]), ...lib.exam[kind].map((t) => {
+    const best = p.exam[`${kind}:${t.title}`];
+    return btn([h('span', {}, t.title), h('span', { class: 'small' }, best == null ? 'Új' : kind === 'writing' ? 'Megírva' : `Legjobb: ${best}%`)], 'opt', () => (kind === 'writing' ? writing(t) : practiceTask(kind, t)));
+  })];
+  const last = p.exam.proba;
+  show(false, h('div', { class: 'stack' }, ...header('Vizsga', home),
+    h('div', { class: 'today dark' }, h('h1', {}, 'Próbavizsga'),
+      h('p', { class: 'small' }, 'Egy olvasás, egy hallás és egy lyukas szöveg, kb. 25 perc. A cél összesen 60%, és minden részből legalább 40%.'),
+      last != null && h('p', { class: 'small' }, `Legutóbbi eredmény: ${last}%`), btn('Indítás', 'big light', mock)),
+    ...Object.keys(KINDS).flatMap(list),
+    h('p', { class: 'small gapup' }, 'Saját készítésű, vizsga jellegű feladatok. A pontos feladattípusok vizsgaközpontonként eltérnek, ezért jelentkezés előtt nézd meg a kiválasztott vizsga mintafeladatait is.')));
+}
+/** Egy feladatlap. ans: a választott válaszok, done: már kiértékeltük. */
+function sheet(kind, t, ans, done, state, redraw) {
+  const items = itemsOf(kind, t);
+  const opts = (it, k) => h('div', { class: 'opts' }, it.options.map((o, j) => {
+    const good = done && j === it.a, bad = done && ans[k] === j && j !== it.a;
+    return btn([h('span', { lang: 'en' }, o), good && h('span', {}, '✓ helyes'), bad && h('span', {}, '✗ hibás')], `opt${good ? ' right' : ''}${bad ? ' bad' : ''}${!done && ans[k] === j ? ' sel' : ''}`, () => { if (!done) { ans[k] = j; redraw(); } }, { disabled: done, 'aria-pressed': String(ans[k] === j) });
+  }));
+  const why = (it, k) => done && h('p', { class: 'small' }, ans[k] == null ? 'Nem válaszoltál. ' : '', it.why);
+  if (kind === 'cloze') {
+    const parts = t.text.split(/\{(\d+)\}/).map((x, i) => {
+      if (i % 2 === 0) return x;
+      const k = x - 1, g = t.gaps[k];
+      return h('b', { class: `gap${done ? (ans[k] === g.a ? ' yes' : ' nope') : ''}` }, `${x}. ${done ? g.options[g.a] : ans[k] == null ? '_____' : g.options[ans[k]]}`);
+    });
+    return [h('div', { class: 'panel' }, h('p', { class: 'read', lang: 'en' }, parts)),
+      ...items.map((g, k) => h('div', { class: 'panel' }, h('h2', {}, `${k + 1}. hely`), h('div', { class: done ? '' : 'inline' }, opts(g, k)), why(g, k)))];
+  }
+  const audio = kind === 'listening' && h('div', { class: 'panel' },
+    h('p', { class: 'small' }, state.max ? `Olvasd el előbb a kérdéseket. Még ${Math.max(0, state.max - state.plays)} meghallgatás.` : 'Olvasd el előbb a kérdéseket. A vizsgán általában kétszer hallod a szöveget.'),
+    tts ? h('div', { class: 'two' }, btn(state.on ? 'Leállítás' : 'Lejátszás', 'big pale', () => {
+      if (state.on) { stopAudio(); state.on = false; return redraw(); }
+      state.plays++; state.on = true; playLines(t.lines, false, () => { state.on = false; if (state.live) redraw(); }); redraw();
+    }, { disabled: !state.on && !done && state.max > 0 && state.plays >= state.max }),
+    (!state.max || done) && btn('Lassan', 'big pale', () => { state.on = true; playLines(t.lines, true, () => { state.on = false; if (state.live) redraw(); }); redraw(); })) : h('p', {}, 'Ez a böngésző nem tud felolvasni.'),
+    done && h('details', {}, h('summary', {}, 'A szöveg leírva'), t.lines.map(([who, x]) => h('p', { lang: 'en' }, `${who}: ${x}`))));
+  return [kind === 'reading' && h('div', { class: 'panel read', lang: 'en' }, t.text.split('\n\n').map((x) => h('p', { class: 'pre' }, x))), audio,
+    ...items.map((q, k) => h('div', { class: 'panel' }, h('h2', { lang: 'en' }, `${k + 1}. ${q.q}`), opts(q, k), why(q, k)))].filter(Boolean);
+}
+const goodOf = (kind, t, ans) => itemsOf(kind, t).filter((x, k) => ans[k] === x.a).length;
+function practiceTask(kind, t) {
+  const ans = [], state = { plays: 0, max: 0, on: false, live: true };
+  let done = false;
+  const leave = () => { state.live = false; exam(); };
+  const draw = (top) => {
+    const n = itemsOf(kind, t).length, missing = n - ans.filter((x) => x != null).length, good = goodOf(kind, t, ans);
+    show(!top, h('div', { class: 'stack' }, btn('Vissza', 'link', leave), h('p', { class: 'kind' }, KINDS[kind]), h('h1', {}, t.title),
+      done && h('div', { class: 'panel', role: 'status' }, h('h2', {}, `${good} / ${n} jó, ${Math.round(100 * good / n)}%`), h('p', { class: 'small' }, 'Minden válasz alatt ott a magyarázat.')),
+      ...sheet(kind, t, ans, done, state, () => draw()),
+      done ? btn('Kész', 'big', leave) : btn(missing ? `Ellenőrzés (${missing} hiányzik)` : 'Ellenőrzés', 'big', () => {
+        stopAudio(); state.on = false; done = true;
+        const key = `${kind}:${t.title}`; p.exam[key] = Math.max(p.exam[key] || 0, Math.round(100 * good / n)); save(); draw(true);
+      })));
+  };
+  draw(true);
+}
+function mock() {
+  const pick = (kind) => { const l = C.shuffle(lib.exam[kind]); return l.find((t) => p.exam[`${kind}:${t.title}`] == null) || l[0]; };
+  const parts = ['reading', 'listening', 'cloze'].map((kind) => ({ kind, t: pick(kind), ans: [], state: { plays: 0, max: 2, on: false, live: false } }));
+  const end = Date.now() + 25 * 60000;
+  let k = 0, done = false, timer = null;
+  const left = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const close = () => { clearInterval(timer); stopAudio(); parts.forEach((x) => { x.state.live = false; }); session = null; };
+  const finish = () => {
+    close(); done = true;
+    p.exam.proba = C.examResult(parts.map((x) => ({ good: goodOf(x.kind, x.t, x.ans), all: itemsOf(x.kind, x.t).length }))).total; save(); result();
+  };
+  const result = () => {
+    const r = C.examResult(parts.map((x) => ({ good: goodOf(x.kind, x.t, x.ans), all: itemsOf(x.kind, x.t).length })));
+    show(false, h('div', { class: 'stack' }, h('h1', {}, `Eredmény: ${r.total}%`),
+      h('p', {}, r.pass ? 'Ez a három rész most meglett volna.' : 'Ez most még nem érné el a 60%-ot, vagy valamelyik rész 40% alatt maradt.'),
+      h('div', { class: 'panel' }, parts.map((x, i) => h('div', { class: 'row' }, h('span', {}, KINDS[x.kind]), h('b', {}, `${r.pct[i]}%`)))),
+      ...parts.map((x) => btn(`${KINDS[x.kind]}: javítás megnézése`, 'big light', () => review(x))),
+      h('p', { class: 'small' }, 'Az igazi vizsgán írás és beszéd is van, azt ez a pontszám nem méri.'), btn('Bezárás', 'big', exam)));
+  };
+  const review = (x) => { x.state.live = true; const back = () => { stopAudio(); x.state.live = false; x.state.on = false; result(); };
+    const d = (top) => show(!top, h('div', { class: 'stack' }, btn('Vissza', 'link', back), h('h1', {}, x.t.title), ...sheet(x.kind, x.t, x.ans, true, x.state, () => d()), btn('Vissza az eredményhez', 'big', back))); d(true); };
+  const draw = (top) => {
+    const x = parts[k]; x.state.live = true;
+    show(!top, h('div', { class: 'top stick' }, btn('Kilépés', 'link', () => { if (confirm('Kilépsz a próbavizsgából? Az eredmény elvész.')) { close(); exam(); } }), h('span', { style: 'flex:1' }, `${k + 1} / 3`), h('b', { id: 'clock' }, left())),
+      h('div', { class: 'stack', style: 'padding-top:10px' }, h('p', { class: 'kind' }, KINDS[x.kind]), h('h1', {}, x.t.title), ...sheet(x.kind, x.t, x.ans, false, x.state, () => draw()),
+        btn(k < 2 ? 'Következő rész' : 'Vizsga befejezése', 'big', () => {
+          const missing = itemsOf(x.kind, x.t).length - x.ans.filter((a) => a != null).length;
+          if (missing && !confirm(`${missing} kérdés még üres. Ide már nem tudsz visszalépni. Továbbmész?`)) return;
+          stopAudio(); x.state.on = false; x.state.live = false;
+          if (k < 2) { k++; draw(true); } else finish();
+        })));
+  };
+  session = { mock: true };
+  timer = setInterval(() => { const c = document.getElementById('clock'); if (c) c.textContent = left(); if (Date.now() >= end && !done) finish(); }, 1000);
+  draw(true);
+}
+function writing(t) {
+  const key = `${KEY}-iras-${t.title}`;
+  let text = '', shown = false;
+  const ticks = [false, false, false, false];
+  try { text = localStorage.getItem(key) || ''; } catch { /* tárolás nélkül is használható */ }
+  const count = h('b', {}, `${C.wordCount(text)} szó`);
+  const area = h('textarea', { class: 'area', lang: 'en', 'aria-label': 'A te szöveged', autocorrect: 'off', autocomplete: 'off', spellcheck: 'false', rows: 12, oninput: () => { text = area.value; count.textContent = `${C.wordCount(text)} szó`; try { localStorage.setItem(key, text); } catch { /* nem mentődik */ } } });
+  area.value = text;
+  const draw = (top) => show(!top, h('div', { class: 'stack' }, btn('Vissza', 'link', exam), h('p', { class: 'kind' }, KINDS.writing), h('h1', {}, t.title), h('p', {}, t.task),
+    h('div', { class: 'panel' }, h('h2', {}, 'Erre térj ki'), t.points.map((x, i) => h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: ticks[i], onchange: (e) => { ticks[i] = e.target.checked; } }), h('span', {}, x)))),
+    h('div', { class: 'panel' }, h('h2', {}, 'Hasznos kezdések'), t.useful.map((x) => en('p', '', x))),
+    area, h('div', { class: 'row' }, h('span', { class: 'small' }, 'Cél: 80–110 szó. Magától mentődik.'), count),
+    btn(shown ? 'Mintamegoldás elrejtése' : 'Kész, mutasd a mintamegoldást', 'big', () => { shown = !shown; if (shown && C.wordCount(text) >= 40) { p.exam[`writing:${t.title}`] = 100; save(); } draw(); }),
+    shown && h('div', { class: 'panel' }, h('h2', {}, 'Mintamegoldás'), h('p', { class: 'pre', lang: 'en' }, t.sample)),
+    shown && h('p', { class: 'small' }, 'Az app az írást nem pontozza. Hasonlítsd össze a mintával, és pipáld ki, mire tértél ki.')));
+  draw(true);
 }
 
 function stats() {

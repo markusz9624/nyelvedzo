@@ -1,6 +1,6 @@
 // A tanulási motor. Felület nélkül, Node.js alatt is tesztelhető.
 export const LEVELS = { A: 'Alap', K: 'Közép', F: 'Felső' };
-export const LEVEL_INFO = { A: 'Leggyakoribb szavak, rövid mondatok', K: 'Gyakran kevert szavak, szókapcsolatok', F: 'Árnyalatok, választékos szavak' };
+export const LEVEL_INFO = { A: 'Az alapoktól az alapfokú (B1) nyelvvizsga szintjéig, a leggyakoribb szavakkal kezdve', K: 'Az alapfokú vizsga utáni szavak', F: 'Árnyalatok, választékos szavak' };
 export const TOPICS = { g: 'Játékok', m: 'Zene', d: 'Mindennapok', p: 'Emberek', w: 'Munka', t: 'Utazás' };
 export const MISTAKES = { spelling: 'Elírás', otherWord: 'Rossz szó', unknown: 'Nem jutott eszembe' };
 export const AGAIN = 1, HARD = 2, GOOD = 3, EASY = 4;
@@ -53,6 +53,9 @@ export function answerCard(old, g, today) {
 export const clean = (s) => s.toLowerCase().replace(/[’‘`´]/g, "'").trim().replace(/\s+/g, ' ').replace(/^[.,!?]+|[.,!?]+$/g, '').trim();
 export const cleanEn = (s) => clean(s).replace(/^(to|a|an|the) (?=.)/, '');
 const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+/** Brit és amerikai írásmód: mindkettő helyes, a brit alakra hozzuk. */
+const US = { color: 'colour', favorite: 'favourite', favor: 'favour', neighbor: 'neighbour', neighborhood: 'neighbourhood', theater: 'theatre', center: 'centre', gray: 'grey', math: 'maths', license: 'licence', armor: 'armour', behavior: 'behaviour', traveler: 'traveller', program: 'programme' };
+const british = (s) => s.split(' ').map((w) => US[w] || w.replace(/is(e|ed|ing)$/, 'iz$1')).join(' ');
 export function distance(x, y) {
   const a = [...x], b = [...y], d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
   for (let j = 0; j <= b.length; j++) d[0][j] = j;
@@ -74,7 +77,7 @@ function spellingNote(t, right) {
 }
 export function checkEn(typed, w, all) {
   const t = cleanEn(typed), right = w.en.toLowerCase();
-  if (t === right) return { ok: true };
+  if (t === right || british(t) === british(right)) return { ok: true, note: t === right ? undefined : `Ez is helyes írásmód. Itt így szerepel: ${w.en}.` };
   if (!t) return { ok: false, kind: 'unknown', note: `A keresett szó: ${w.en} = ${huText(w)}.` };
   const other = all.find((x) => x.en.toLowerCase() === t);
   if (other) {
@@ -106,7 +109,7 @@ export function marks(typed, right) {
 }
 
 // --- Haladás ---
-export const freshProgress = () => ({ v: 1, cards: {}, pairs: {}, level: 'A', topics: Object.keys(TOPICS), direction: 'mixed', newPerDay: 10, newDay: 0, newCount: 0, days: {}, mistakes: {} });
+export const freshProgress = () => ({ v: 1, cards: {}, pairs: {}, level: 'A', topics: Object.keys(TOPICS), direction: 'mixed', newPerDay: 10, newDay: 0, newCount: 0, days: {}, mistakes: {}, exam: {} });
 /** Mentésből vagy fájlból jövő adat: ami hiányzik vagy hibás, alapértéket kap. */
 export function readProgress(raw) {
   const p = freshProgress();
@@ -121,7 +124,7 @@ export function readProgress(raw) {
   if ([5, 10, 15, 20].includes(raw.newPerDay)) p.newPerDay = raw.newPerDay;
   if (Number.isFinite(raw.newDay)) p.newDay = raw.newDay;
   if (Number.isFinite(raw.newCount)) p.newCount = raw.newCount;
-  for (const f of ['days', 'mistakes']) if (obj(raw[f])) for (const [k, n] of Object.entries(raw[f])) if (Number.isFinite(n)) p[f][k] = n;
+  for (const f of ['days', 'mistakes', 'exam']) if (obj(raw[f])) for (const [k, n] of Object.entries(raw[f])) if (Number.isFinite(n)) p[f][k] = n;
   return p;
 }
 export const newLeft = (p, today) => (p.newDay === today ? Math.max(0, p.newPerDay - p.newCount) : p.newPerDay);
@@ -264,4 +267,12 @@ export class Session {
   }
   next() { if (!this.locked) return; this.verdict = null; this.typed = ''; this.helped = false; this.undo = null; this.pos++; }
   get suggested() { return (this.placement.A || 0) < 7 ? 'A' : (this.placement.K || 0) < 7 ? 'K' : 'F'; }
+}
+
+// --- Vizsgafeladatok ---
+export const wordCount = (s) => (s.trim().match(/\S+/g) || []).length;
+/** Próbavizsga: részenként a jó válaszok aránya, 60% összesen és 40% részenként a cél. */
+export function examResult(parts) {
+  const pct = parts.map((x) => Math.round(100 * x.good / x.all)), total = Math.round(pct.reduce((a, b) => a + b, 0) / pct.length);
+  return { pct, total, pass: total >= 60 && pct.every((x) => x >= 40) };
 }

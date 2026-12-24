@@ -1,169 +1,77 @@
 # angol|magyar jelentések ; jellel|szófaj (n főnév, v ige, a melléknév, o egyéb)|téma (g játék, m zene, d mindennapok, p emberek, w munka, t utazás)|angol példamondat, benne a szóval|magyar mondat
 # Az új szavak ebben a sorrendben kerülnek elő.
-however|azonban; viszont|o|d|It's small. However, it's cheap.|Kicsi, viszont olcsó.
-experience|tapasztalat; élmény|n|w|Do you have any experience?|Van tapasztalatod?
-give up|felad; feladja|v|g|Never give up!|Soha ne add fel!
-although|bár; habár|o|d|Although it rained, we went out.|Bár esett, elmentünk.
-fair|igazságos; korrekt|a|g|That's not fair!|Ez nem igazságos!
-instead|helyette; inkább|o|d|Let's take the bus instead.|Menjünk inkább busszal.
-guess|kitalál; tippel|v|g|Guess what happened!|Találd ki, mi történt!
-trust|megbízik; bízik|v|m|Can I trust you?|Megbízhatok benned?
-especially|különösen; főleg|o|d|I love fruit, especially apples.|Imádom a gyümölcsöt, főleg az almát.
-opportunity|lehetőség; alkalom|n|w|This is a great opportunity.|Ez remek lehetőség.
-common|gyakori; közös|a|d|This is a common mistake.|Ez gyakori hiba.
-share|megoszt|v|p|Can I share this with you?|Megoszthatom ezt veled?
-support|támogat|v|p|My friends support me.|A barátaim támogatnak.
-whether|vajon; hogy|o|d|I don't know whether he is coming.|Nem tudom, hogy jön-e.
-decision|döntés|n|w|It was a difficult decision.|Nehéz döntés volt.
-enough|elég; elegendő|o|d|We don't have enough time.|Nincs elég időnk.
-goal|cél; gól|n|g|My goal is to speak English well.|Az a célom, hogy jól beszéljek angolul.
-stage|színpad; szakasz|n|m|The band is on stage.|A színpadon van az együttes.
-reason|ok; indok|n|d|What's the reason?|Mi az oka?
-include|tartalmaz; magában foglal|v|t|Does the price include breakfast?|Az ár tartalmazza a reggelit?
-order|rendel; megrendel|v|d|Are you ready to order?|Készen állnak a rendelésre?
-miss|hiányol; lekésik|v|m|I miss you so much.|Annyira hiányzol.
-search|keres; átkutat|v|g|Search the room for clues.|Kutasd át a szobát nyomok után.
-safe|biztonságos; biztonságban van|a|t|Is it safe to swim here?|Biztonságos itt úszni?
-allow|megenged; engedélyez|v|w|They don't allow dogs here.|Itt nem engedik a kutyákat.
-consider|fontolóra vesz; megfontol; tekint|v|w|Please consider our offer.|Kérjük, fontolja meg az ajánlatunkat.
-increase|növel; nő|v|w|They want to increase prices.|Emelni akarják az árakat.
-release|kiad; megjelentet|v|m|They will release a new album.|Új albumot adnak ki.
-expect|számít rá; elvár|v|d|I didn't expect that.|Erre nem számítottam.
-foreign|külföldi; idegen|a|t|She speaks two foreign languages.|Két idegen nyelvet beszél.
-available|elérhető; szabad|a|w|The new update is available.|Elérhető az új frissítés.
-agree|egyetért|v|p|I agree with you.|Egyetértek veled.
-though|bár; mégis|o|d|It's cheap, though.|Bár legalább olcsó.
-through|keresztül; át|o|t|We drove through the forest.|Áthajtottunk az erdőn.
-own|birtokol; van neki|v|d|They own two houses.|Két házuk van.
-several|több; számos|o|d|I called him several times.|Többször is felhívtam.
-knowledge|tudás; ismeret|n|w|Knowledge is power.|A tudás hatalom.
-unless|hacsak nem; kivéve, ha|o|d|I'll go unless it rains.|Elmegyek, hacsak nem esik.
-even though|annak ellenére, hogy; bár|o|d|I went even though I was tired.|Elmentem, bár fáradt voltam.
-worth|megéri; ér valamennyit|a|d|It's worth the money.|Megéri az árát.
-mistake|hiba|n|d|Everyone makes a mistake sometimes.|Néha mindenki hibázik.
-responsible|felelős|a|w|Who is responsible for this?|Ki a felelős ezért?
-target|célpont; cél|n|g|The target is moving.|Mozog a célpont.
-effort|erőfeszítés|n|w|It takes a lot of effort.|Sok erőfeszítést igényel.
-download|letölt|v|g|You can download it for free.|Ingyen letöltheted.
-approach|megközelít; közeledik|v|g|Approach the castle quietly.|Csendben közelítsd meg a várat.
-surprised|meglepett; meglepődött|a|p|I was surprised to see him.|Meglepődtem, hogy látom.
-develop|fejleszt|v|w|They develop mobile games.|Mobiljátékokat fejlesztenek.
-patient|türelmes|a|p|Be patient with him.|Légy türelmes vele.
-protect|véd; megvéd; óv|v|g|Protect your teammates.|Védd a csapattársaidat.
-waste|pazarol; elveszteget|v|d|Don't waste your time.|Ne vesztegesd az idődet.
-aware|tudatában van; tisztában van vele|a|p|I wasn't aware of that.|Ezzel nem voltam tisztában.
-eventually|végül; idővel|o|d|We eventually found the hotel.|Végül megtaláltuk a szállodát.
-perform|előad; teljesít|v|m|They perform live tonight.|Ma este élőben lépnek fel.
-realize|rájön; ráébred|v|p|I didn't realize it was so late.|Nem vettem észre, hogy ilyen késő van.
-avoid|elkerül; kerül|v|g|Try to avoid the traps.|Próbáld elkerülni a csapdákat.
-decide|dönt; eldönt|v|d|I can't decide.|Nem tudok dönteni.
-honest|őszinte; becsületes|a|p|To be honest, I don't like it.|Őszintén szólva, nem tetszik.
-notice|észrevesz|v|d|Did you notice the change?|Észrevetted a változást?
-necessary|szükséges|a|d|Is it really necessary?|Tényleg szükséges?
-crowd|tömeg|n|m|The crowd went wild.|Megőrült a tömeg.
-opinion|vélemény|n|p|What's your opinion?|Mi a véleményed?
-prove|bizonyít; bebizonyít|v|p|I can prove it.|Be tudom bizonyítani.
-promise|megígér; ígér|v|p|I promise I'll be there.|Megígérem, hogy ott leszek.
-proud|büszke|a|p|I'm proud of you.|Büszke vagyok rád.
-flight|repülőjárat; repülőút|n|t|Our flight was cancelled.|Törölték a járatunkat.
-worry|aggódik|v|p|Don't worry about it.|Ne aggódj miatta.
-escape|megszökik; elmenekül|v|g|There is no way to escape.|Nem lehet elmenekülni.
-receive|kap; megkap|v|w|Did you receive my email?|Megkaptad az e-mailem?
-improve|javít; fejlődik|v|d|I want to improve my English.|Javítani akarom az angolomat.
-advice|tanács|n|p|I need your advice.|Szükségem van a tanácsodra.
-wonder|tűnődik; kíváncsi rá|v|m|I wonder where she is now.|Kíváncsi vagyok, hol van most.
-damage|kár; sebzés|n|g|This gun does a lot of damage.|Ez a fegyver nagyot sebez.
-useful|hasznos|a|d|That's a useful tip.|Ez hasznos tipp.
-discuss|megbeszél; megvitat|v|w|We need to discuss the plan.|Meg kell beszélnünk a tervet.
-journey|utazás; út|n|t|It was a long journey.|Hosszú út volt.
-explain|elmagyaráz; megmagyaráz|v|d|Can you explain the rules?|El tudod magyarázni a szabályokat?
-battle|csata; ütközet|n|g|We lost the battle.|Elvesztettük a csatát.
-challenge|kihívás|n|g|This boss is a real challenge.|Ez a főellenség igazi kihívás.
-suggest|javasol|v|w|I suggest a short break.|Rövid szünetet javaslok.
-unfortunately|sajnos|o|d|Unfortunately, I can't come.|Sajnos nem tudok jönni.
-discover|felfedez|v|g|You will discover a hidden city.|Felfedezel egy rejtett várost.
-encourage|bátorít; ösztönöz|v|p|My parents encourage me.|A szüleim bátorítanak.
-survive|túlél|v|g|You must survive three nights.|Három éjszakát kell túlélned.
-get rid of|megszabadul tőle|v|d|I want to get rid of this old sofa.|Meg akarok szabadulni ettől a régi kanapétól.
-affect|befolyásol; hatással van|v|d|Stress can affect your sleep.|A stressz hatással lehet az alvásodra.
-delay|késés|n|t|There is a two-hour delay.|Kétórás késés van.
-disappointed|csalódott|a|p|I was disappointed with the film.|Csalódtam a filmben.
-rescue|megment; kiszabadít|v|g|We have to rescue the prisoners.|Ki kell szabadítanunk a foglyokat.
-confident|magabiztos|a|p|She looks confident on stage.|Magabiztosnak tűnik a színpadon.
-earn|keres; kiérdemel|v|w|How much do you earn?|Mennyit keresel?
-familiar|ismerős|a|p|Your face looks familiar.|Ismerős az arcod.
-employee|alkalmazott; dolgozó|n|w|Every employee gets a card.|Minden dolgozó kap kártyát.
-appointment|időpont; megbeszélt találkozó|n|w|I have a doctor's appointment.|Van egy időpontom az orvosnál.
-refuse|visszautasít; megtagad|v|p|I refuse to pay for this.|Nem vagyok hajlandó ezért fizetni.
-valuable|értékes|a|g|This ring is very valuable.|Ez a gyűrű nagyon értékes.
-solve|megold|v|g|We have to solve this puzzle.|Meg kell oldanunk ezt a rejtvényt.
-reply|válaszol|v|w|Please reply to my email.|Kérlek, válaszolj az e-mailemre.
-favourite|kedvenc|a|m|What's your favourite song?|Mi a kedvenc dalod?
-switch|vált; átvált; cserél|v|g|Switch to your second weapon.|Válts a második fegyveredre.
-upset|feldúlt; zaklatott|a|p|She is upset about the news.|Feldúlt a hír miatt.
-rent|bérel; kibérel|v|t|We want to rent a car.|Autót szeretnénk bérelni.
-argue|vitatkozik; veszekszik|v|p|They argue all the time.|Állandóan veszekednek.
-careful|óvatos; figyelmes|a|d|Be careful with that knife.|Óvatosan azzal a késsel.
-hire|felvesz; alkalmaz|v|w|They want to hire two people.|Két embert akarnak felvenni.
-manage|kezel; irányít; sikerül neki|v|w|How do you manage your time?|Hogyan osztod be az idődet?
-nervous|ideges; izgul|a|p|I'm nervous before exams.|Ideges vagyok vizsga előtt.
-celebrate|ünnepel; megünnepel|v|p|Let's celebrate your birthday.|Ünnepeljük meg a szülinapod.
-recommend|ajánl; javasol|v|t|Can you recommend a restaurant?|Tudsz ajánlani egy éttermet?
-achieve|elér; megvalósít|v|w|You can achieve your goals.|El tudod érni a céljaidat.
-destroy|elpusztít; lerombol|v|g|Destroy all the towers.|Rombold le az összes tornyot.
-confused|összezavarodott; zavart|a|p|I'm confused by this rule.|Összezavar ez a szabály.
-deserve|megérdemel|v|p|You deserve a break.|Megérdemelsz egy szünetet.
-defend|véd; megvéd|v|g|Defend the base!|Védd meg a bázist!
-guest|vendég|n|p|You are our guest.|A vendégünk vagy.
-compare|összehasonlít|v|d|Compare the two prices.|Hasonlítsd össze a két árat.
-calm|nyugodt|a|p|Stay calm and listen.|Maradj nyugodt, és figyelj.
-annoying|idegesítő; bosszantó|a|p|That noise is really annoying.|Az a zaj nagyon idegesítő.
-defeat|legyőz|v|g|We must defeat the dragon.|Le kell győznünk a sárkányt.
-skill|készség; képesség|n|g|You can unlock a new skill.|Feloldhatsz egy új képességet.
-apologize|bocsánatot kér; elnézést kér|v|p|You should apologize to her.|Bocsánatot kellene kérned tőle.
-exhausted|kimerült|a|p|I was exhausted after work.|Kimerült voltam munka után.
-complain|panaszkodik; reklamál|v|p|Stop trying to complain about it.|Ne próbálj már panaszkodni miatta.
-upgrade|fejleszt; feljavít|v|g|You should upgrade your armour.|Fejlesztened kellene a páncélodat.
-disappear|eltűnik|v|g|The keys can't just disappear.|A kulcsok nem tűnhetnek el csak úgy.
-deadline|határidő|n|w|The deadline is Friday.|Péntek a határidő.
-stranger|idegen|n|m|Don't talk to a stranger.|Ne állj szóba idegennel.
-jealous|féltékeny; irigy|a|m|He gets jealous easily.|Könnyen féltékeny lesz.
-explore|felfedez; bejár|v|t|We want to explore the island.|Be akarjuk járni a szigetet.
-delicious|finom; ízletes|a|d|This soup is delicious.|Nagyon finom ez a leves.
-rely|támaszkodik; számít rá|v|p|You can rely on me.|Számíthatsz rám.
-grateful|hálás|a|p|I'm grateful for your help.|Hálás vagyok a segítségedért.
-breathe|lélegzik|v|m|I can't breathe in here.|Nem kapok levegőt idebent.
-cancel|lemond; töröl|v|w|I had to cancel the meeting.|Le kellett mondanom a megbeszélést.
-succeed|sikerrel jár; sikerül|v|w|You will succeed if you practise.|Sikerrel jársz, ha gyakorolsz.
-owe|tartozik|v|d|I owe you a coffee.|Jövök neked egy kávéval.
-announce|bejelent|v|w|They will announce the winner soon.|Hamarosan bejelentik a győztest.
-pretend|úgy tesz, mintha; színlel|v|p|Don't pretend you're asleep.|Ne tegyél úgy, mintha aludnál.
-customs|vám; vámvizsgálat|n|t|We waited an hour at customs.|Egy órát vártunk a vámnál.
-shy|félénk; szégyenlős|a|p|He is shy with strangers.|Félénk az idegenekkel.
-brave|bátor|a|g|You have to be brave.|Bátornak kell lenned.
-salary|fizetés|n|w|My salary comes on the tenth.|Tizedikén jön a fizetésem.
-regret|megbán|v|m|You won't regret it.|Nem fogod megbánni.
-wound|seb; sebesülés|n|g|The wound is not deep.|Nem mély a seb.
-reward|jutalom|n|g|You will get a reward.|Jutalmat fogsz kapni.
-convince|meggyőz|v|p|You can't convince me.|Nem tudsz meggyőzni.
+evidence|bizonyíték|n|w|There is no evidence for that.|Erre nincs bizonyíték.
+obvious|nyilvánvaló; egyértelmű|a|d|The answer is obvious.|Nyilvánvaló a válasz.
+pursue|üldöz; törekszik rá|v|m|You should pursue your dreams.|Követned kellene az álmaidat.
+assume|feltételez|v|p|I assume you know each other.|Feltételezem, hogy ismeritek egymást.
+sufficient|elegendő; elégséges|a|w|One example is sufficient.|Egy példa elegendő.
 quest|küldetés|n|g|Finish the quest to get a reward.|Teljesítsd a küldetést a jutalomért.
-trap|csapda|n|g|It's a trap!|Ez egy csapda!
-warn|figyelmeztet|v|g|I tried to warn you.|Próbáltalak figyelmeztetni.
-belong|tartozik|v|p|These books belong to me.|Ezek a könyvek hozzám tartoznak.
-embarrassed|zavarban van; elszégyelli magát|a|p|I was so embarrassed.|Annyira szégyelltem magam.
-depend|függ|v|d|Prices depend on the season.|Az árak az évszaktól függenek.
-opponent|ellenfél|n|g|My opponent was better.|Jobb volt az ellenfelem.
-lonely|magányos|a|m|I feel lonely without you.|Magányos vagyok nélküled.
-collect|gyűjt; összegyűjt|v|g|Collect ten coins.|Gyűjts össze tíz érmét.
-habit|szokás|n|d|It's a bad habit.|Ez egy rossz szokás.
+temporary|ideiglenes; átmeneti|a|w|This is a temporary solution.|Ez ideiglenes megoldás.
+commitment|elkötelezettség; vállalás|n|w|It requires commitment.|Elkötelezettséget igényel.
+accurate|pontos; precíz|a|w|The report is not accurate.|A jelentés nem pontos.
 lyrics|dalszöveg|n|m|I looked up the lyrics.|Megkerestem a dalszöveget.
-forgive|megbocsát|v|m|Please forgive me.|Kérlek, bocsáss meg nekem.
-rude|udvariatlan; goromba|a|p|Don't be rude to the waiter.|Ne légy udvariatlan a pincérrel.
-invite|meghív|v|p|Did you invite her?|Meghívtad?
-frightened|ijedt; rémült|a|p|The dog looked frightened.|Rémültnek tűnt a kutya.
-luggage|poggyász; csomag|n|t|Where can I leave my luggage?|Hol hagyhatom a csomagomat?
+threat|fenyegetés; veszély|n|g|They are a serious threat.|Komoly veszélyt jelentenek.
+occasionally|alkalmanként; időnként|o|d|I occasionally eat meat.|Időnként eszem húst.
+remarkable|figyelemre méltó; rendkívüli|a|w|That's a remarkable result.|Ez figyelemre méltó eredmény.
+reveal|felfed; elárul|v|g|Don't reveal the ending.|Ne áruld el a végét.
+apparently|úgy tűnik; állítólag|o|d|Apparently, he quit last week.|Állítólag múlt héten felmondott.
+rarely|ritkán|o|d|I rarely go out.|Ritkán járok el.
+employee|alkalmazott; dolgozó|n|w|Every employee gets a card.|Minden dolgozó kap kártyát.
+upgrade|fejleszt; feljavít|v|g|You should upgrade your armour.|Fejlesztened kellene a páncélodat.
+salary|fizetés|n|w|My salary comes on the tenth.|Tizedikén jön a fizetésem.
+precious|értékes; drága|a|m|Time is precious.|Az idő drága.
+require|igényel; megkövetel|v|w|These jobs require experience.|Ezek a munkák tapasztalatot igényelnek.
+ancient|ősi; ókori|a|g|They found an ancient temple.|Találtak egy ősi templomot.
+doubt|kétség; kétely|n|p|There is no doubt about it.|Ehhez nem fér kétség.
+awkward|kínos; esetlen|a|p|There was an awkward silence.|Kínos csend lett.
+considerable|jelentős; tekintélyes|a|w|It took a considerable amount of time.|Jelentős időbe telt.
+therefore|ezért; tehát|o|w|It is broken; therefore, we can't use it.|Elromlott, ezért nem tudjuk használni.
+overcome|legyőz; leküzd|v|m|We shall overcome our fears.|Le fogjuk győzni a félelmeinket.
+barely|alig; éppen csak|o|d|I could barely hear him.|Alig hallottam.
+significant|jelentős; fontos|a|w|There is a significant difference.|Jelentős a különbség.
+trigger|kivált; beindít|v|g|This will trigger the alarm.|Ez beindítja a riasztót.
+frequently|gyakran; sűrűn|o|t|Trains run frequently.|Sűrűn járnak a vonatok.
+maintain|fenntart; karbantart|v|w|It's hard to maintain this speed.|Nehéz tartani ezt a sebességet.
+despite|ellenére|o|d|Despite the rain, we had fun.|Az eső ellenére jól szórakoztunk.
+wisdom|bölcsesség|n|m|There is wisdom in his words.|Bölcsesség van a szavaiban.
+contribute|hozzájárul|v|w|Everyone can contribute something.|Mindenki hozzá tud járulni valamivel.
+essential|nélkülözhetetlen; alapvető|a|w|Water is essential for life.|A víz nélkülözhetetlen az élethez.
+blame|hibáztat; okol|v|p|Don't blame me for this.|Ne engem hibáztass ezért.
+previous|előző; korábbi|a|w|My previous job was better.|Jobb volt az előző munkám.
+nevertheless|mindazonáltal; ennek ellenére|o|d|It was hard. Nevertheless, we finished.|Nehéz volt, ennek ellenére befejeztük.
+controversial|vitatott; megosztó|a|p|It's a controversial topic.|Ez vitatott téma.
+consequence|következmény|n|w|Every choice has a consequence.|Minden döntésnek van következménye.
+urgent|sürgős|a|w|I have an urgent call.|Van egy sürgős hívásom.
+persuade|rábeszél; rávesz|v|p|She tried to persuade me to stay.|Megpróbált rávenni, hogy maradjak.
+urge|késztetés; vágy|n|m|I felt the urge to run.|Késztetést éreztem, hogy elfussak.
+insight|betekintés; felismerés|n|w|The book gives a real insight.|A könyv valódi betekintést ad.
+adjust|beállít; igazít; alkalmazkodik|v|g|Adjust the sound in the settings.|Állítsd be a hangot a beállításokban.
+widespread|széles körben elterjedt|a|d|It's a widespread belief.|Ez széles körben elterjedt hiedelem.
+eager|lelkes; alig várja|a|p|I'm eager to start.|Alig várom, hogy elkezdjem.
+vague|homályos; ködös|a|p|He gave a vague answer.|Homályos választ adott.
+conscious|tudatos; eszméleténél lévő|a|p|It was a conscious choice.|Tudatos választás volt.
+resolve|megold; rendez|v|w|We need to resolve this conflict.|Rendeznünk kell ezt a konfliktust.
+loyal|hűséges; lojális|a|g|He is a loyal friend.|Hűséges barát.
+intend|szándékozik; tervez|v|d|I didn't intend to hurt you.|Nem állt szándékomban megbántani téged.
+hesitate|habozik; tétovázik|v|g|Don't hesitate, just shoot.|Ne habozz, csak lőj.
 chorus|refrén; kórus|n|m|Everyone knows the chorus.|A refrént mindenki ismeri.
-borrow|kölcsönkér|v|d|Can I borrow your pen?|Kölcsönkérhetem a tollad?
-whisper|suttog|v|m|You don't have to whisper.|Nem kell suttognod.
-lend|kölcsönad|v|d|Can you lend me ten euros?|Kölcsön tudsz adni tíz eurót?
-behave|viselkedik|v|p|The kids behave well.|Jól viselkednek a gyerekek.
+stubborn|makacs; önfejű|a|p|You are as stubborn as a mule.|Olyan makacs vagy, mint egy öszvér.
+resist|ellenáll|v|m|I can't resist chocolate.|Nem tudok ellenállni a csokinak.
+ambitious|törekvő; nagyratörő|a|w|It's an ambitious project.|Ez egy nagyratörő projekt.
+emerge|előbukkan; felmerül|v|m|The sun will emerge soon.|Hamarosan előbukkan a nap.
+thorough|alapos|a|w|The search was thorough.|Alapos volt a kutatás.
+acquire|megszerez; elsajátít|v|g|You can acquire new skills here.|Itt új képességeket szerezhetsz.
+fluent|folyékony|a|p|She is fluent in three languages.|Három nyelven beszél folyékonyan.
+accomplish|véghezvisz; teljesít|v|w|We can accomplish more together.|Együtt többet tudunk véghezvinni.
+compromise|kompromisszum|n|p|We reached a compromise.|Kompromisszumra jutottunk.
+opponent|ellenfél|n|g|My opponent was better.|Jobb volt az ellenfelem.
+eliminate|kiiktat; megszüntet|v|g|Eliminate all the guards.|Iktasd ki az összes őrt.
+burden|teher|n|m|I don't want to be a burden.|Nem akarok teher lenni.
+endure|elvisel; kitart|v|m|I can't endure this pain.|Nem bírom elviselni ezt a fájdalmat.
+precise|pontos; precíz|a|w|Can you be more precise?|Tudnál pontosabban fogalmazni?
+cautious|óvatos; körültekintő|a|g|Be cautious near the edge.|Légy óvatos a szakadék szélénél.
+inevitable|elkerülhetetlen|a|d|Change is inevitable.|A változás elkerülhetetlen.
+negotiate|tárgyal; alkudozik|v|w|We can negotiate the price.|Tárgyalhatunk az árról.
+wander|kóborol; bolyong|v|t|We like to wander around old towns.|Szeretünk régi városokban kóborolni.
+acknowledge|elismer; tudomásul vesz|v|w|He refused to acknowledge his mistake.|Nem volt hajlandó elismerni a hibáját.
+distinguish|megkülönböztet|v|d|I can't distinguish the two sounds.|Nem tudom megkülönböztetni a két hangot.

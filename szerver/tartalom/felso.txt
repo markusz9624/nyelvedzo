@@ -1,123 +1,55 @@
 # angol|magyar jelentések ; jellel|szófaj (n főnév, v ige, a melléknév, o egyéb)|téma (g játék, m zene, d mindennapok, p emberek, w munka, t utazás)|angol példamondat, benne a szóval|magyar mondat
 # Az új szavak ebben a sorrendben kerülnek elő.
-willing|hajlandó|a|p|Are you willing to help?|Hajlandó vagy segíteni?
-decent|tisztességes; rendes|a|d|He earns a decent salary.|Tisztességes fizetése van.
-therefore|ezért; tehát|o|w|It is broken; therefore, we can't use it.|Elromlott, ezért nem tudjuk használni.
-previous|előző; korábbi|a|w|My previous job was better.|Jobb volt az előző munkám.
-frequently|gyakran; sűrűn|o|t|Trains run frequently.|Sűrűn járnak a vonatok.
-essential|nélkülözhetetlen; alapvető|a|w|Water is essential for life.|A víz nélkülözhetetlen az élethez.
-determined|eltökélt; elszánt|a|g|She is determined to win.|Eltökélt szándéka, hogy nyer.
-ultimately|végső soron; végül|o|d|Ultimately, it's your decision.|Végső soron ez a te döntésed.
-maintain|fenntart; karbantart|v|w|It's hard to maintain this speed.|Nehéz tartani ezt a sebességet.
-occasionally|alkalmanként; időnként|o|d|I occasionally eat meat.|Időnként eszem húst.
-rarely|ritkán|o|d|I rarely go out.|Ritkán járok el.
-reveal|felfed; elárul|v|g|Don't reveal the ending.|Ne áruld el a végét.
-whereas|míg; ezzel szemben|o|d|He likes tea, whereas I like coffee.|Ő a teát szereti, míg én a kávét.
-consistent|következetes; egyenletes|a|w|Her work is consistent.|Egyenletes a munkája.
-temporary|ideiglenes; átmeneti|a|w|This is a temporary solution.|Ez ideiglenes megoldás.
-accurate|pontos; precíz|a|w|The report is not accurate.|A jelentés nem pontos.
-barely|alig; éppen csak|o|d|I could barely hear him.|Alig hallottam.
-commitment|elkötelezettség; vállalás|n|w|It requires commitment.|Elkötelezettséget igényel.
-precious|értékes; drága|a|m|Time is precious.|Az idő drága.
-significant|jelentős; fontos|a|w|There is a significant difference.|Jelentős a különbség.
-genuine|valódi; őszinte|a|p|Her smile was genuine.|Őszinte volt a mosolya.
-comprehensive|átfogó; teljes körű|a|w|We need a comprehensive plan.|Átfogó tervre van szükségünk.
-wisdom|bölcsesség|n|m|There is wisdom in his words.|Bölcsesség van a szavaiban.
-outcome|eredmény; végkimenetel|n|g|Your choices change the outcome.|A döntéseid megváltoztatják a végkimenetelt.
-assume|feltételez|v|p|I assume you know each other.|Feltételezem, hogy ismeritek egymást.
-require|igényel; megkövetel|v|w|These jobs require experience.|Ezek a munkák tapasztalatot igényelnek.
-blame|hibáztat; okol|v|p|Don't blame me for this.|Ne engem hibáztass ezért.
-awkward|kínos; esetlen|a|p|There was an awkward silence.|Kínos csend lett.
-ancient|ősi; ókori|a|g|They found an ancient temple.|Találtak egy ősi templomot.
-evidence|bizonyíték|n|w|There is no evidence for that.|Erre nincs bizonyíték.
-contribute|hozzájárul|v|w|Everyone can contribute something.|Mindenki hozzá tud járulni valamivel.
-apparently|úgy tűnik; állítólag|o|d|Apparently, he quit last week.|Állítólag múlt héten felmondott.
-sufficient|elegendő; elégséges|a|w|One example is sufficient.|Egy példa elegendő.
-literally|szó szerint|o|d|I literally ran home.|Szó szerint hazafutottam.
-obvious|nyilvánvaló; egyértelmű|a|d|The answer is obvious.|Nyilvánvaló a válasz.
-investigate|kivizsgál; nyomoz|v|g|The police will investigate the case.|A rendőrség kivizsgálja az esetet.
-threat|fenyegetés; veszély|n|g|They are a serious threat.|Komoly veszélyt jelentenek.
-doubt|kétség; kétely|n|p|There is no doubt about it.|Ehhez nem fér kétség.
-despite|ellenére|o|d|Despite the rain, we had fun.|Az eső ellenére jól szórakoztunk.
-take for granted|magától értetődőnek vesz|v|p|Don't take for granted what you have.|Ne vedd magától értetődőnek, amid van.
-consequence|következmény|n|w|Every choice has a consequence.|Minden döntésnek van következménye.
-compromise|kompromisszum|n|p|We reached a compromise.|Kompromisszumra jutottunk.
-resolve|megold; rendez|v|w|We need to resolve this conflict.|Rendeznünk kell ezt a konfliktust.
-pursue|üldöz; törekszik rá|v|m|You should pursue your dreams.|Követned kellene az álmaidat.
-trigger|kivált; beindít|v|g|This will trigger the alarm.|Ez beindítja a riasztót.
-withdraw|visszavon; visszavonul; pénzt vesz fel|v|g|We have to withdraw now.|Most vissza kell vonulnunk.
-enhance|javít; fokoz|v|g|Headphones enhance the experience.|A fejhallgató fokozza az élményt.
-considerable|jelentős; tekintélyes|a|w|It took a considerable amount of time.|Jelentős időbe telt.
-demanding|megterhelő; igényes|a|w|It's a demanding job.|Megterhelő munka.
-eager|lelkes; alig várja|a|p|I'm eager to start.|Alig várom, hogy elkezdjem.
-acquire|megszerez; elsajátít|v|g|You can acquire new skills here.|Itt új képességeket szerezhetsz.
-urge|késztetés; vágy|n|m|I felt the urge to run.|Késztetést éreztem, hogy elfussak.
-vulnerable|sebezhető; kiszolgáltatott|a|g|The boss is vulnerable from behind.|A főellenség hátulról sebezhető.
-precise|pontos; precíz|a|w|Can you be more precise?|Tudnál pontosabban fogalmazni?
-grief|gyász; mély bánat|n|m|The song is about grief.|A dal a gyászról szól.
-controversial|vitatott; megosztó|a|p|It's a controversial topic.|Ez vitatott téma.
-nevertheless|mindazonáltal; ennek ellenére|o|d|It was hard. Nevertheless, we finished.|Nehéz volt, ennek ellenére befejeztük.
-mercy|kegyelem; irgalom|n|g|They showed no mercy.|Nem mutattak kegyelmet.
-burden|teher|n|m|I don't want to be a burden.|Nem akarok teher lenni.
+undermine|aláás; gyengít|v|w|Lies undermine trust.|A hazugság aláássa a bizalmat.
+anticipate|előre lát; számít rá|v|w|We didn't anticipate any problems.|Nem számítottunk semmilyen gondra.
+ruthless|kíméletlen; könyörtelen|a|g|The final boss is ruthless.|Az utolsó főellenség kíméletlen.
+sacrifice|áldozat|n|g|It was a great sacrifice.|Nagy áldozat volt.
 deliberately|szándékosan; direkt|o|p|You did it deliberately.|Szándékosan csináltad.
 hostile|ellenséges|a|g|This area is hostile.|Ez a terület ellenséges.
-conscious|tudatos; eszméleténél lévő|a|p|It was a conscious choice.|Tudatos választás volt.
-adjust|beállít; igazít; alkalmazkodik|v|g|Adjust the sound in the settings.|Állítsd be a hangot a beállításokban.
-suspicious|gyanús; gyanakvó|a|g|That box looks suspicious.|Gyanúsnak tűnik az a doboz.
-resist|ellenáll|v|m|I can't resist chocolate.|Nem tudok ellenállni a csokinak.
-eliminate|kiiktat; megszüntet|v|g|Eliminate all the guards.|Iktasd ki az összes őrt.
-intend|szándékozik; tervez|v|d|I didn't intend to hurt you.|Nem állt szándékomban megbántani téged.
-urgent|sürgős|a|w|I have an urgent call.|Van egy sürgős hívásom.
-overcome|legyőz; leküzd|v|m|We shall overcome our fears.|Le fogjuk győzni a félelmeinket.
-insight|betekintés; felismerés|n|w|The book gives a real insight.|A könyv valódi betekintést ad.
-inevitable|elkerülhetetlen|a|d|Change is inevitable.|A változás elkerülhetetlen.
-widespread|széles körben elterjedt|a|d|It's a widespread belief.|Ez széles körben elterjedt hiedelem.
-subtle|finom; alig észrevehető|a|m|There's a subtle change in the melody.|Van egy finom változás a dallamban.
-accomplish|véghezvisz; teljesít|v|w|We can accomplish more together.|Együtt többet tudunk véghezvinni.
-loyal|hűséges; lojális|a|g|He is a loyal friend.|Hűséges barát.
-assess|felmér; értékel|v|w|We need to assess the risks.|Fel kell mérnünk a kockázatokat.
-sacrifice|áldozat|n|g|It was a great sacrifice.|Nagy áldozat volt.
-remarkable|figyelemre méltó; rendkívüli|a|w|That's a remarkable result.|Ez figyelemre méltó eredmény.
-crucial|döntő; létfontosságú|a|w|The next step is crucial.|A következő lépés döntő.
-acknowledge|elismer; tudomásul vesz|v|w|He refused to acknowledge his mistake.|Nem volt hajlandó elismerni a hibáját.
-vanish|eltűnik; nyomtalanul eltűnik|v|g|Ghosts vanish at sunrise.|A szellemek napkeltekor eltűnnek.
-vague|homályos; ködös|a|p|He gave a vague answer.|Homályos választ adott.
-sincere|őszinte|a|p|His apology was sincere.|Őszinte volt a bocsánatkérése.
-cautious|óvatos; körültekintő|a|g|Be cautious near the edge.|Légy óvatos a szakadék szélénél.
-endure|elvisel; kitart|v|m|I can't endure this pain.|Nem bírom elviselni ezt a fájdalmat.
-anticipate|előre lát; számít rá|v|w|We didn't anticipate any problems.|Nem számítottunk semmilyen gondra.
-devastated|összetört; lesújtott|a|m|He was devastated by the news.|Összetört a hír hallatán.
-ambitious|törekvő; nagyratörő|a|w|It's an ambitious project.|Ez egy nagyratörő projekt.
-ambiguous|kétértelmű; nem egyértelmű|a|p|His answer was ambiguous.|Kétértelmű volt a válasza.
-hesitate|habozik; tétovázik|v|g|Don't hesitate, just shoot.|Ne habozz, csak lőj.
-longing|vágyódás; sóvárgás|n|m|His eyes were full of longing.|Tele volt vágyódással a szeme.
-ruthless|kíméletlen; könyörtelen|a|g|The final boss is ruthless.|Az utolsó főellenség kíméletlen.
-unbearable|elviselhetetlen|a|m|The heat was unbearable.|Elviselhetetlen volt a hőség.
-furious|dühöngő; tombol|a|p|My boss was furious.|Tombolt a főnököm.
-nuance|árnyalat; finom különbség|n|d|You missed an important nuance.|Egy fontos árnyalat elkerülte a figyelmed.
-profound|mély; mélyreható|a|m|The song had a profound effect on me.|Mély hatással volt rám a dal.
-emerge|előbukkan; felmerül|v|m|The sun will emerge soon.|Hamarosan előbukkan a nap.
-restless|nyugtalan|a|m|I had a restless night.|Nyugtalan éjszakám volt.
-exceed|túllép; meghalad|v|t|Don't exceed the speed limit.|Ne lépd túl a sebességhatárt.
-stubborn|makacs; önfejű|a|p|You are as stubborn as a mule.|Olyan makacs vagy, mint egy öszvér.
-persuade|rábeszél; rávesz|v|p|She tried to persuade me to stay.|Megpróbált rávenni, hogy maradjak.
-exaggerate|túloz; eltúloz|v|p|Don't exaggerate, it wasn't that bad.|Ne túlozz, nem volt olyan rossz.
-distinguish|megkülönböztet|v|d|I can't distinguish the two sounds.|Nem tudom megkülönböztetni a két hangot.
-undermine|aláás; gyengít|v|w|Lies undermine trust.|A hazugság aláássa a bizalmat.
-negotiate|tárgyal; alkudozik|v|w|We can negotiate the price.|Tárgyalhatunk az árról.
-flawless|hibátlan; tökéletes|a|m|It was a flawless performance.|Hibátlan előadás volt.
-misleading|félrevezető|a|w|The title is misleading.|Félrevezető a cím.
-thrilling|izgalmas; lélegzetelállító|a|g|It was a thrilling race.|Izgalmas verseny volt.
-betray|elárul|v|m|I would never betray you.|Soha nem árulnálak el.
 imply|sugall; burkoltan állít|v|p|What are you trying to imply?|Mire akarsz célozni?
-compelling|meggyőző; magával ragadó|a|m|The story is compelling.|Magával ragadó a történet.
-fluent|folyékony|a|p|She is fluent in three languages.|Három nyelven beszél folyékonyan.
-obey|engedelmeskedik|v|g|You must obey my orders.|Engedelmeskedned kell a parancsaimnak.
-reluctant|vonakodó; kelletlen|a|p|He was reluctant to answer.|Vonakodott válaszolni.
-conceal|eltitkol; elrejt|v|g|He tried to conceal the truth.|Megpróbálta eltitkolni az igazságot.
-wander|kóborol; bolyong|v|t|We like to wander around old towns.|Szeretünk régi városokban kóborolni.
+crucial|döntő; létfontosságú|a|w|The next step is crucial.|A következő lépés döntő.
+whereas|míg; ezzel szemben|o|d|He likes tea, whereas I like coffee.|Ő a teát szereti, míg én a kávét.
+genuine|valódi; őszinte|a|p|Her smile was genuine.|Őszinte volt a mosolya.
+investigate|kivizsgál; nyomoz|v|g|The police will investigate the case.|A rendőrség kivizsgálja az esetet.
+withdraw|visszavon; visszavonul; pénzt vesz fel|v|g|We have to withdraw now.|Most vissza kell vonulnunk.
+willing|hajlandó|a|p|Are you willing to help?|Hajlandó vagy segíteni?
 hollow|üreges; üres|a|m|His words sounded hollow.|Üresen csengtek a szavai.
-thorough|alapos|a|w|The search was thorough.|Alapos volt a kutatás.
+consistent|következetes; egyenletes|a|w|Her work is consistent.|Egyenletes a munkája.
+subtle|finom; alig észrevehető|a|m|There's a subtle change in the melody.|Van egy finom változás a dallamban.
+assess|felmér; értékel|v|w|We need to assess the risks.|Fel kell mérnünk a kockázatokat.
+decent|tisztességes; rendes|a|d|He earns a decent salary.|Tisztességes fizetése van.
+comprehensive|átfogó; teljes körű|a|w|We need a comprehensive plan.|Átfogó tervre van szükségünk.
+literally|szó szerint|o|d|I literally ran home.|Szó szerint hazafutottam.
+sincere|őszinte|a|p|His apology was sincere.|Őszinte volt a bocsánatkérése.
+misleading|félrevezető|a|w|The title is misleading.|Félrevezető a cím.
+suspicious|gyanús; gyanakvó|a|g|That box looks suspicious.|Gyanúsnak tűnik az a doboz.
 overwhelmed|túlterhelt; elárasztott|a|w|I feel overwhelmed at work.|Túlterheltnek érzem magam a munkában.
-scarce|szűkös; kevés|a|g|Food is scarce in winter.|Télen szűkös az élelem.
+devastated|összetört; lesújtott|a|m|He was devastated by the news.|Összetört a hír hallatán.
+demanding|megterhelő; igényes|a|w|It's a demanding job.|Megterhelő munka.
+exceed|túllép; meghalad|v|t|Don't exceed the speed limit.|Ne lépd túl a sebességhatárt.
+determined|eltökélt; elszánt|a|g|She is determined to win.|Eltökélt szándéka, hogy nyer.
+profound|mély; mélyreható|a|m|The song had a profound effect on me.|Mély hatással volt rám a dal.
+take for granted|magától értetődőnek vesz|v|p|Don't take for granted what you have.|Ne vedd magától értetődőnek, amid van.
+grief|gyász; mély bánat|n|m|The song is about grief.|A dal a gyászról szól.
+reluctant|vonakodó; kelletlen|a|p|He was reluctant to answer.|Vonakodott válaszolni.
+mercy|kegyelem; irgalom|n|g|They showed no mercy.|Nem mutattak kegyelmet.
+outcome|eredmény; végkimenetel|n|g|Your choices change the outcome.|A döntéseid megváltoztatják a végkimenetelt.
+compelling|meggyőző; magával ragadó|a|m|The story is compelling.|Magával ragadó a történet.
+obey|engedelmeskedik|v|g|You must obey my orders.|Engedelmeskedned kell a parancsaimnak.
+enhance|javít; fokoz|v|g|Headphones enhance the experience.|A fejhallgató fokozza az élményt.
+ultimately|végső soron; végül|o|d|Ultimately, it's your decision.|Végső soron ez a te döntésed.
+vulnerable|sebezhető; kiszolgáltatott|a|g|The boss is vulnerable from behind.|A főellenség hátulról sebezhető.
+furious|dühöngő; tombol|a|p|My boss was furious.|Tombolt a főnököm.
+restless|nyugtalan|a|m|I had a restless night.|Nyugtalan éjszakám volt.
 yearn|sóvárog; vágyik|v|m|I yearn for home.|Vágyom haza.
+betray|elárul|v|m|I would never betray you.|Soha nem árulnálak el.
+vanish|eltűnik; nyomtalanul eltűnik|v|g|Ghosts vanish at sunrise.|A szellemek napkeltekor eltűnnek.
+longing|vágyódás; sóvárgás|n|m|His eyes were full of longing.|Tele volt vágyódással a szeme.
+flawless|hibátlan; tökéletes|a|m|It was a flawless performance.|Hibátlan előadás volt.
+scarce|szűkös; kevés|a|g|Food is scarce in winter.|Télen szűkös az élelem.
+nuance|árnyalat; finom különbség|n|d|You missed an important nuance.|Egy fontos árnyalat elkerülte a figyelmed.
+exaggerate|túloz; eltúloz|v|p|Don't exaggerate, it wasn't that bad.|Ne túlozz, nem volt olyan rossz.
+ambiguous|kétértelmű; nem egyértelmű|a|p|His answer was ambiguous.|Kétértelmű volt a válasza.
+conceal|eltitkol; elrejt|v|g|He tried to conceal the truth.|Megpróbálta eltitkolni az igazságot.
+unbearable|elviselhetetlen|a|m|The heat was unbearable.|Elviselhetetlen volt a hőség.
+thrilling|izgalmas; lélegzetelállító|a|g|It was a thrilling race.|Izgalmas verseny volt.

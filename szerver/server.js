@@ -48,10 +48,16 @@ function build() {
     texts.add(sentence);
     pairs.push({ level, text: sentence, answer, wrong, hu, why });
   }
+  const exam = JSON.parse(fs.readFileSync(path.join(DIR, 'vizsga.json'), 'utf8'));
+  const choice = (x, at) => { if (!Array.isArray(x.options) || new Set(x.options).size !== x.options.length || x.options.length < 2 || !x.options[x.a] || !x.why) errors.push(`vizsga.json, ${at}: hibás válaszlista`); };
+  for (const t of exam.reading) { if (!t.title || !t.text) errors.push('vizsga.json: hiányos olvasott szöveg'); t.qs.forEach((q, i) => choice(q, `${t.title} ${i + 1}.`)); }
+  for (const t of exam.listening) { if (!t.lines?.length) errors.push('vizsga.json: hiányos hanganyag'); t.qs.forEach((q, i) => choice(q, `${t.title} ${i + 1}.`)); }
+  for (const t of exam.cloze) t.gaps.forEach((g, i) => { choice(g, `${t.title} ${i + 1}.`); if (t.text.split(`{${i + 1}}`).length !== 2) errors.push(`vizsga.json, ${t.title}: {${i + 1}} hiányzik a szövegből`); });
+  for (const t of exam.writing) if (!t.task || t.points?.length !== 4 || !t.sample) errors.push(`vizsga.json, ${t.title}: hiányos írásfeladat`);
   if (errors.length) throw new Error(errors.join('\n'));
-  const files = [...Object.keys(LEVELS), 'parok.txt'];
+  const files = [...Object.keys(LEVELS), 'parok.txt', 'vizsga.json'];
   const version = Math.floor(Math.max(...files.map((f) => fs.statSync(path.join(DIR, f)).mtimeMs)) / 1000);
-  return { version, words, pairs };
+  return { version, words, pairs, exam };
 }
 
 let good = null, lastError = '';
